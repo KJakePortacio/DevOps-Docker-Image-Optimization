@@ -1,14 +1,32 @@
-FROM python:3.12-slim AS build
-RUN python -m venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
-WORKDIR /build
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+FROM nvidia/cuda:13.2.0-cudnn-devel-ubuntu24.04 AS build
 
-FROM python:3.12-slim
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 python3-pip python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /build
+COPY requirements.txt .
+RUN python3 -m venv /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir torch==2.15.0 \
+    && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
+
+ENV HF_HOME=/opt/huggingface
+RUN /opt/venv/bin/python -c "from transformers import AutoModelForSequenceClassification, AutoTokenizer; model='distilbert/distilbert-base-uncased-finetuned-sst-2-english'; revision='714eb0fa89d2f80546fda750413ed43d93601a13'; AutoTokenizer.from_pretrained(model, revision=revision); AutoModelForSequenceClassification.from_pretrained(model, revision=revision)"
+
+FROM nvidia/cuda:13.2.0-cudnn-runtime-ubuntu24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --from=build /opt/venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
+COPY --from=build /opt/huggingface /opt/huggingface
+
+ENV PATH="/opt/venv/bin:$PATH" \
+    HF_HOME=/opt/huggingface \
+    HF_HUB_OFFLINE=1
 WORKDIR /app
 COPY app.py .
-CMD ["python", "app.py"]
+ENTRYPOINT ["python", "app.py"]

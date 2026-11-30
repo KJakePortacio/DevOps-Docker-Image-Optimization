@@ -1,29 +1,63 @@
+import argparse
+import os
 import time
-t0 = time.perf_counter()
 
-import torch
-from transformers import AutoTokenizer, AutoModelForSequenceClassification
-t_import = time.perf_counter()
+START = time.perf_counter()
+MODEL_ID = os.getenv(
+    "MODEL_ID", "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+)
+MODEL_REVISION = os.getenv(
+    "MODEL_REVISION", "714eb0fa89d2f80546fda750413ed43d93601a13"
+)
 
-MODEL = "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
-tok = AutoTokenizer.from_pretrained(MODEL)
-model = AutoModelForSequenceClassification.from_pretrained(MODEL)
-model.eval()
-t_load = time.perf_counter()
 
-def predict(text):
-    inputs = tok(text, return_tensors="pt")
-    with torch.no_grad():
-        logits = model(**inputs).logits
-    return model.config.id2label[logits.argmax(-1).item()]
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--ready-only",
+        action="store_true",
+        help="Load the model and exit; useful for measuring startup to readiness.",
+    )
+    args = parser.parse_args()
 
-r1 = predict("I love learning!")
-t_first = time.perf_counter()
-r2 = predict("I hate learning!")
-t_second = time.perf_counter()
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-print(r1, r2)
-print(f"import libs:    {t_import - t0:.2f}s")
-print(f"load model:     {t_load - t_import:.2f}s")
-print(f"first predict:  {t_first - t_load:.2f}s")
-print(f"second predict: {t_second - t_first:.2f}s")
+    imported = time.perf_counter()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    tokenizer = AutoTokenizer.from_pretrained(
+        MODEL_ID, revision=MODEL_REVISION
+    )
+    model = AutoModelForSequenceClassification.from_pretrained(
+        MODEL_ID, revision=MODEL_REVISION
+    )
+    model.to(device)
+    model.eval()
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+
+    ready = time.perf_counter()
+    print(
+        f"MODEL_READY device={device} startup_seconds={ready - START:.2f} "
+        f"model_load_seconds={ready - imported:.2f}",
+        flush=True,
+    )
+    if args.ready_only:
+        return
+
+    def predict(text):
+        inputs = tokenizer(text, return_tensors="pt")
+        inputs = {key: value.to(device) for key, value in inputs.items()}
+        with torch.inference_mode():
+            logits = model(**inputs).logits
+        if device.type == "cuda":
+            torch.cuda.synchronize()
+        return model.config.id2label[logits.argmax(-1).item()]
+
+    for sample in ("I love learning!", "I hate learning!"):
+        print(f"{sample!r} -> {predict(sample)}")
+
+
+if __name__ == "__main__":
+    main()
