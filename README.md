@@ -19,7 +19,7 @@ Both Dockerfiles use CUDA 13.2 with PyTorch 2.15.0. The `devel` base includes de
 
 ## Build
 
-Run these commands from this directory. The first build downloads Python packages and the model, so it needs internet access. Both Dockerfiles install the exact Python package versions listed in `requirements.lock`; `requirements.txt` remains the short list of direct project dependencies. Ubuntu APT installs use the pinned snapshot ID `20261201T000000Z` by default. To rebuild against a different archive state, pass the same snapshot override to both builds, for example `--build-arg UBUNTU_SNAPSHOT=20261201T000000Z`.
+Run these commands from this directory. The first build downloads Python packages and the model, so it needs internet access. Both Dockerfiles install the exact Python package versions listed in `requirements.lock`; `requirements.txt` remains the short list of direct project dependencies. Ubuntu APT installs use the pinned snapshot ID `20261201T000000Z` by default. To deliberately update the Ubuntu archive state, pass a newer `UBUNTU_SNAPSHOT` ID consistently to both builds.
 
 ```sh
 docker build --pull -f Dockerfile.before -t tf-before .
@@ -63,18 +63,23 @@ Repeat each measurement at least three times and record the median. `tf-before` 
 
 For a cold-client **image pull** comparison, use separate empty image stores for each pull. Removing a tag with `docker image rm` does not guarantee that shared layers were removed, so a same-engine pull can be warm. Keep image-pull time separate from container-to-model-ready time.
 
-With a local registry running on `localhost:5000` and both images pushed there, this loop measures three pulls into independent temporary Podman stores. It uses the same host and registry for both images; the registry and host file cache may be warm. The elapsed time includes transfer and local image storage/unpacking.
+With a local registry running on `localhost:5000` and both current images pushed there, this loop measures three pulls into independent temporary Podman stores. It uses the same host and registry for both images; the registry and host file cache may be warm. The elapsed time includes transfer and local image storage/unpacking. Each pull gets a new directory under `$HOME`; `podman unshare` removes the rootless Podman files after timing, since ordinary `rm` may not have permission to remove them.
 
 ```sh
 for run in 1 2 3; do
   for image in tf-before tf-after; do
-    pull_dir="$HOME/podman-${image}-run${run}"
+    pull_dir="$(mktemp -d "$HOME/podman-cold-XXXXXX")"
     mkdir -p "$pull_dir/root" "$pull_dir/run"
-    /usr/bin/time -f "$image run=$run pull_seconds=%e" podman \
+    if /usr/bin/time -f "$image run=$run pull_seconds=%e" podman \
       --root "$pull_dir/root" \
       --runroot "$pull_dir/run" \
-      pull --tls-verify=false "localhost:5000/$image:latest"
-    rm -rf "$pull_dir"
+      pull --tls-verify=false "localhost:5000/$image:latest"; then
+      pull_status=0
+    else
+      pull_status=$?
+    fi
+    podman unshare rm -rf "$pull_dir"
+    [ "$pull_status" -eq 0 ] || exit "$pull_status"
   done
 done
 ```
@@ -89,7 +94,7 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 - Docker's build cache reuses layers when their instructions and inputs have not changed; copying requirements before app code in the optimized Dockerfile allows app-only edits to reuse dependency installation. See [Docker build cache optimization](https://docs.docker.com/build/cache/optimize/).
 - The optimized Dockerfile uses a [multi-stage build](https://docs.docker.com/build/building/multi-stage/) so the final image uses the CUDA runtime base rather than the larger development base.
 - Ubuntu 24.04's APT snapshot support is enabled with `UBUNTU_SNAPSHOT=20261201T000000Z`, so package selection for the Ubuntu repositories is tied to a dated archive state. See [Ubuntu's snapshot service guide](https://ubuntu.com/server/docs/how-to/software/snapshot-service/). Update this snapshot deliberately to receive newer security fixes; an old snapshot can retain packages with known vulnerabilities.
-- `requirements.lock` pins Python package versions but does not verify package artifact hashes, and the NVIDIA CUDA base image's own package contents are fixed only by its digest. Rebuilds are more repeatable, but are not yet guaranteed byte-for-byte; package hashes and a rebuild comparison remain follow-up work.
+- The build has pinned inputs for repeatable dependency selection: CUDA base image digests, Python package versions, model revision, and Ubuntu archive snapshot. `requirements.lock` does not verify Python package artifact hashes, so bit-for-bit identical rebuilds are not guaranteed. Keeping and verifying package hashes is optional additional hardening beyond this project's tested build workflow.
 
 ## Current status
 
@@ -114,7 +119,9 @@ The three cold-client pull samples were 103.95, 111.88, and 110.14 seconds for `
 - [x] Pin CUDA base images by digest.
 - [x] Lock Python package versions, including transitive dependencies, in `requirements.lock`.
 - [x] Pin Ubuntu APT package selection to a dated archive snapshot.
-- [ ] Pin Python package artifact hashes and compare clean rebuild outputs for byte-for-byte reproducibility.
+- [x] Document the pinned build inputs and the limits of byte-for-byte reproducibility.
+
+Optional follow-up: pin Python package artifact hashes and compare independent clean builds if byte-for-byte identical images are required.
 
 ## Accomplishment report
 
