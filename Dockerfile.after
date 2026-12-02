@@ -1,4 +1,4 @@
-FROM nvidia/cuda:13.2.0-cudnn-devel-ubuntu24.04 AS build
+FROM nvidia/cuda:13.2.0-cudnn-devel-ubuntu24.04@sha256:9a8b00be0596b5a2a088249ef1d5ed8e5cdd45bc662a4e6937e57af0cc495d1f AS build
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
@@ -14,7 +14,7 @@ RUN python3 -m venv /opt/venv \
 ENV HF_HOME=/opt/huggingface
 RUN /opt/venv/bin/python -c "from transformers import AutoModelForSequenceClassification, AutoTokenizer; model='distilbert/distilbert-base-uncased-finetuned-sst-2-english'; revision='714eb0fa89d2f80546fda750413ed43d93601a13'; AutoTokenizer.from_pretrained(model, revision=revision); AutoModelForSequenceClassification.from_pretrained(model, revision=revision)"
 
-FROM nvidia/cuda:13.2.0-cudnn-runtime-ubuntu24.04
+FROM nvidia/cuda:13.2.0-cudnn-runtime-ubuntu24.04@sha256:7a31e9bfb2086e4b1ac08aa8e4718d7860730ecc6a9882d2f1e5ed6239f8ef5b
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \

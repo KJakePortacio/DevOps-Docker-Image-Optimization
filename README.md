@@ -85,10 +85,10 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 
 ## Reproducibility notes
 
-- CUDA base tags are versioned, PyTorch and Transformers versions are pinned, and the model is pinned to Hub revision `714eb0fa89d2f80546fda750413ed43d93601a13`.
+- CUDA base images are pinned to multi-platform manifest-index digests, PyTorch and Transformers versions are pinned, and the model is pinned to Hub revision `714eb0fa89d2f80546fda750413ed43d93601a13`. The readable CUDA tags remain in the `FROM` lines, followed by `@sha256:...` to select the immutable image index.
 - Docker's build cache reuses layers when their instructions and inputs have not changed; copying requirements before app code in the optimized Dockerfile allows app-only edits to reuse dependency installation. See [Docker build cache optimization](https://docs.docker.com/build/cache/optimize/).
 - The optimized Dockerfile uses a [multi-stage build](https://docs.docker.com/build/building/multi-stage/) so the final image uses the CUDA runtime base rather than the larger development base.
-- The base image is tagged by version, but not by digest. For byte-for-byte reproducible rebuilds, pin each base image by its published digest and lock transitive Python dependencies as well.
+- The NVIDIA CUDA base images are pinned by digest. The Ubuntu APT package repositories and transitive Python dependencies are not fully locked, so rebuilds are not yet byte-for-byte reproducible.
 
 ## Current status
 
@@ -110,7 +110,8 @@ The cold-client pull samples were 140.94, 87.67, and 98.03 seconds for `tf-befor
 - [x] Build and run both images with NVIDIA GPU access; verify sentiment predictions.
 - [x] Record local image sizes and three-run container-to-model-ready medians.
 - [x] Compare three cold-client Podman pulls into separate empty stores from the same local registry.
-- [ ] Pin CUDA base images by digest and lock transitive Python dependencies for stricter rebuild reproducibility.
+- [x] Pin CUDA base images by digest.
+- [ ] Lock transitive Python dependencies and Ubuntu APT packages for stricter rebuild reproducibility.
 
 ## Accomplishment report
 
