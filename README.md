@@ -93,16 +93,21 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 
 ## Current status
 
-Both CUDA images have been run successfully on the Fedora host with GPU access, and both returned the expected sentiment predictions. Docker-reported local image sizes show that the after image is 6,409,483,296 bytes (about 31.0%) smaller in this measurement. Three fresh-container runs were used for the model-ready timing medians below. Three Podman pulls into separate empty storage roots were used for the cold-client pull medians. The local registry and host file cache were warm, and the pull timings include local image storage and unpacking; they do not represent a cold registry or an internet pull. Docker's local image size is not the same as compressed registry transfer size.
+After pinning the Ubuntu APT snapshot, both images were rebuilt and run successfully on the Fedora host with GPU access. They selected CUDA and returned the expected sentiment predictions. Three fresh-container runs were used for the updated model-ready and total-container medians below. Docker's local image size is not the same as compressed registry transfer size.
 
-| Image | Local image size | Median app startup (`MODEL_READY`) | Median total container time (`/usr/bin/time`) | Median cold-client pull from local registry |
-| --- | ---: | ---: | ---: | ---: |
-| `tf-before` | 20,673,816,434 bytes | 30.98 s | 32.37 s | 98.03 s |
-| `tf-after` | 14,264,333,138 bytes | 2.60 s | 3.59 s | 12.92 s |
+| Image | Local image size | Median app startup (`MODEL_READY`) | Median total container time (`/usr/bin/time`) |
+| --- | ---: | ---: | ---: |
+| `tf-before` | 20,673,841,920 bytes | 55.50 s | 57.66 s |
+| `tf-after` | 14,264,349,930 bytes | 2.71 s | 3.67 s |
 
-In the three-run sample, the optimized image reached model-ready about 91.6% sooner by the app timer (30.98 s to 2.60 s). Total container time fell about 88.9% (32.37 s to 3.59 s). Median cold-client pull time from the local registry fell about 86.8% (98.03 s to 12.92 s). The before app-startup timings include a network fetch from Hugging Face and can vary with network conditions.
+The optimized image is 6,409,491,990 bytes (about 31.0%) smaller. In the latest three-run sample, it reached model-ready about 95.1% sooner by the app timer (55.50 s to 2.71 s), and total container time fell about 93.6% (57.66 s to 3.67 s). The before app-startup times include a Hugging Face download and vary with network conditions.
 
-The cold-client pull samples were 140.94, 87.67, and 98.03 seconds for `tf-before`, and 24.78, 12.92, and 10.80 seconds for `tf-after`.
+The cold-client pull comparison was collected before the APT snapshot update, so it is retained as an earlier result rather than attributed to the rebuilt images. Those Podman pulls used separate empty storage roots against a local registry; the registry and host file cache were warm, and the times include local image storage and unpacking. They do not represent a cold registry or an internet pull.
+
+| Earlier image | Median cold-client pull from local registry | Three pull samples |
+| --- | ---: | ---: |
+| `tf-before` | 98.03 s | 140.94, 87.67, 98.03 s |
+| `tf-after` | 12.92 s | 24.78, 12.92, 10.80 s |
 
 ## Project checklist
 
@@ -118,4 +123,4 @@ The cold-client pull samples were 140.94, 87.67, and 98.03 seconds for `tf-befor
 
 ## Accomplishment report
 
-Today, I configured NVIDIA GPU support on Fedora and confirmed that both Transformers inference images run on the RTX 3050. The optimized image was about 31% smaller, reached model-ready in 2.60 seconds versus 30.98 seconds, and had a 12.92-second median cold-client pull versus 98.03 seconds for the baseline. I documented the build, GPU validation, and benchmarks, including the limitations of local-registry pull measurements.
+Today, I pinned the CUDA base images, Python package versions, model revision, and Ubuntu APT snapshot, then rebuilt both Transformers inference images. Both images ran on the RTX 3050 and returned the expected predictions; across three runs, the optimized image reached model-ready in a median of 2.71 seconds versus 55.50 seconds for the baseline. I refreshed the image-size and startup results in this report and kept the earlier local-registry pull comparison clearly labeled as historical.
