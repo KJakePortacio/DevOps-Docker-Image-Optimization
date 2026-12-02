@@ -93,21 +93,16 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 
 ## Current status
 
-After pinning the Ubuntu APT snapshot, both images were rebuilt and run successfully on the Fedora host with GPU access. They selected CUDA and returned the expected sentiment predictions. Three fresh-container runs were used for the updated model-ready and total-container medians below. Docker's local image size is not the same as compressed registry transfer size.
+After pinning the Ubuntu APT snapshot, both images were rebuilt and run successfully on the Fedora host with GPU access. They selected CUDA and returned the expected sentiment predictions. Three fresh-container runs were used for the updated model-ready and total-container medians, and three pulls into separate fresh Podman stores were used for the updated cold-client pull medians below. Docker's local image size is not the same as compressed registry transfer size.
 
-| Image | Local image size | Median app startup (`MODEL_READY`) | Median total container time (`/usr/bin/time`) |
-| --- | ---: | ---: | ---: |
-| `tf-before` | 20,673,841,920 bytes | 55.50 s | 57.66 s |
-| `tf-after` | 14,264,349,930 bytes | 2.71 s | 3.67 s |
+| Image | Local image size | Median app startup (`MODEL_READY`) | Median total container time (`/usr/bin/time`) | Median cold-client pull from local registry |
+| --- | ---: | ---: | ---: | ---: |
+| `tf-before` | 20,673,841,920 bytes | 55.50 s | 57.66 s | 110.14 s |
+| `tf-after` | 14,264,349,930 bytes | 2.71 s | 3.67 s | 76.53 s |
 
-The optimized image is 6,409,491,990 bytes (about 31.0%) smaller. In the latest three-run sample, it reached model-ready about 95.1% sooner by the app timer (55.50 s to 2.71 s), and total container time fell about 93.6% (57.66 s to 3.67 s). The before app-startup times include a Hugging Face download and vary with network conditions.
+The optimized image is 6,409,491,990 bytes (about 31.0%) smaller. In the latest three-run sample, it reached model-ready about 95.1% sooner by the app timer (55.50 s to 2.71 s), total container time fell about 93.6% (57.66 s to 3.67 s), and cold-client pull time from the local registry fell about 30.5% (110.14 s to 76.53 s). The before app-startup times include a Hugging Face download and vary with network conditions.
 
-The cold-client pull comparison was collected before the APT snapshot update, so it is retained as an earlier result rather than attributed to the rebuilt images. Those Podman pulls used separate empty storage roots against a local registry; the registry and host file cache were warm, and the times include local image storage and unpacking. They do not represent a cold registry or an internet pull.
-
-| Earlier image | Median cold-client pull from local registry | Three pull samples |
-| --- | ---: | ---: |
-| `tf-before` | 98.03 s | 140.94, 87.67, 98.03 s |
-| `tf-after` | 12.92 s | 24.78, 12.92, 10.80 s |
+The three cold-client pull samples were 103.95, 111.88, and 110.14 seconds for `tf-before`, and 74.84, 78.42, and 76.53 seconds for `tf-after`. Each pull used a newly created Podman storage root, so the Podman image cache did not carry across samples. The local registry and host file cache were warm, and the timings include local image storage and unpacking; they do not represent a cold registry or an internet pull.
 
 ## Project checklist
 
@@ -123,4 +118,4 @@ The cold-client pull comparison was collected before the APT snapshot update, so
 
 ## Accomplishment report
 
-Today, I pinned the CUDA base images, Python package versions, model revision, and Ubuntu APT snapshot, then rebuilt both Transformers inference images. Both images ran on the RTX 3050 and returned the expected predictions; across three runs, the optimized image reached model-ready in a median of 2.71 seconds versus 55.50 seconds for the baseline. I refreshed the image-size and startup results in this report and kept the earlier local-registry pull comparison clearly labeled as historical.
+Today, I pinned the CUDA base images, Python package versions, model revision, and Ubuntu APT snapshot, then rebuilt both Transformers inference images. Both images ran on the RTX 3050 and returned the expected predictions; the optimized image was about 31% smaller and reached model-ready in a median of 2.71 seconds versus 55.50 seconds for the baseline. I refreshed the report with three-run startup and local-registry pull medians, noting that the pull benchmark used a warm local registry and host cache.
