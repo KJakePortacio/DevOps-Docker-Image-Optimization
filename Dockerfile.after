@@ -6,10 +6,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /build
-COPY requirements.txt .
+COPY requirements.lock .
 RUN python3 -m venv /opt/venv \
-    && /opt/venv/bin/pip install --no-cache-dir torch==2.15.0 \
-    && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
+    && /opt/venv/bin/pip install --no-cache-dir -r requirements.lock
 
 ENV HF_HOME=/opt/huggingface
 RUN /opt/venv/bin/python -c "from transformers import AutoModelForSequenceClassification, AutoTokenizer; model='distilbert/distilbert-base-uncased-finetuned-sst-2-english'; revision='714eb0fa89d2f80546fda750413ed43d93601a13'; AutoTokenizer.from_pretrained(model, revision=revision); AutoModelForSequenceClassification.from_pretrained(model, revision=revision)"

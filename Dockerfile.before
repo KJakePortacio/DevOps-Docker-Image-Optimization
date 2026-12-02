@@ -9,8 +9,7 @@ WORKDIR /app
 COPY . .
 
 RUN python3 -m venv /opt/venv \
-    && /opt/venv/bin/pip install --no-cache-dir torch==2.15.0 \
-    && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
+    && /opt/venv/bin/pip install --no-cache-dir -r requirements.lock
 
 ENV PATH="/opt/venv/bin:$PATH"
 ENTRYPOINT ["python", "app.py"]

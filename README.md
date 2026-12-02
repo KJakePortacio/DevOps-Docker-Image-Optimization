@@ -19,7 +19,7 @@ Both Dockerfiles use CUDA 13.2 with PyTorch 2.15.0. The `devel` base includes de
 
 ## Build
 
-Run these commands from this directory. The first build downloads Python packages and the model, so it needs internet access.
+Run these commands from this directory. The first build downloads Python packages and the model, so it needs internet access. Both Dockerfiles install the exact Python package versions listed in `requirements.lock`; `requirements.txt` remains the short list of direct project dependencies.
 
 ```sh
 docker build --pull -f Dockerfile.before -t tf-before .
@@ -85,10 +85,10 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 
 ## Reproducibility notes
 
-- CUDA base images are pinned to multi-platform manifest-index digests, PyTorch and Transformers versions are pinned, and the model is pinned to Hub revision `714eb0fa89d2f80546fda750413ed43d93601a13`. The readable CUDA tags remain in the `FROM` lines, followed by `@sha256:...` to select the immutable image index.
+- CUDA base images are pinned to multi-platform manifest-index digests, direct and transitive Python package versions are recorded in `requirements.lock`, and the model is pinned to Hub revision `714eb0fa89d2f80546fda750413ed43d93601a13`. The readable CUDA tags remain in the `FROM` lines, followed by `@sha256:...` to select the immutable image index.
 - Docker's build cache reuses layers when their instructions and inputs have not changed; copying requirements before app code in the optimized Dockerfile allows app-only edits to reuse dependency installation. See [Docker build cache optimization](https://docs.docker.com/build/cache/optimize/).
 - The optimized Dockerfile uses a [multi-stage build](https://docs.docker.com/build/building/multi-stage/) so the final image uses the CUDA runtime base rather than the larger development base.
-- The NVIDIA CUDA base images are pinned by digest. The Ubuntu APT package repositories and transitive Python dependencies are not fully locked, so rebuilds are not yet byte-for-byte reproducible.
+- `requirements.lock` pins Python package versions but does not verify package artifact hashes. Ubuntu APT packages are also installed from live repositories without pinned package versions or a repository snapshot, so rebuilds are not yet byte-for-byte reproducible.
 
 ## Current status
 
@@ -111,7 +111,8 @@ The cold-client pull samples were 140.94, 87.67, and 98.03 seconds for `tf-befor
 - [x] Record local image sizes and three-run container-to-model-ready medians.
 - [x] Compare three cold-client Podman pulls into separate empty stores from the same local registry.
 - [x] Pin CUDA base images by digest.
-- [ ] Lock transitive Python dependencies and Ubuntu APT packages for stricter rebuild reproducibility.
+- [x] Lock Python package versions, including transitive dependencies, in `requirements.lock`.
+- [ ] Pin Python package artifact hashes and Ubuntu APT packages or repositories for stricter rebuild reproducibility.
 
 ## Accomplishment report
 
