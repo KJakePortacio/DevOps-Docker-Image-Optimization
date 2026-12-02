@@ -61,7 +61,23 @@ done
 
 Repeat each measurement at least three times and record the median. `tf-before` downloads model weights on each new container because its cache disappears when the container exits. `tf-after` starts from baked-in weights. Record this as **container-to-model-ready time**, which includes model loading and, for `tf-before`, the network download. The `MODEL_READY startup_seconds` value is the app's own timer; `/usr/bin/time` measures total container runtime through process exit, so keep those as separate metrics.
 
-For a cold **image pull** comparison, use the same registry and network but a fresh Docker engine or VM for each image. Removing a tag with `docker image rm` does not guarantee that shared layers were removed, so a same-engine pull can be warm. Keep image-pull time separate from container-to-model-ready time.
+For a cold-client **image pull** comparison, use separate empty image stores for each pull. Removing a tag with `docker image rm` does not guarantee that shared layers were removed, so a same-engine pull can be warm. Keep image-pull time separate from container-to-model-ready time.
+
+With a local registry running on `localhost:5000` and both images pushed there, this loop measures three pulls into independent temporary Podman stores. It uses the same host and registry for both images; the registry and host file cache may be warm. The elapsed time includes transfer and local image storage/unpacking.
+
+```sh
+for run in 1 2 3; do
+  for image in tf-before tf-after; do
+    pull_dir="$HOME/podman-${image}-run${run}"
+    mkdir -p "$pull_dir/root" "$pull_dir/run"
+    /usr/bin/time -f "$image run=$run pull_seconds=%e" podman \
+      --root "$pull_dir/root" \
+      --runroot "$pull_dir/run" \
+      pull --tls-verify=false "localhost:5000/$image:latest"
+    rm -rf "$pull_dir"
+  done
+done
+```
 
 ## Previous prototype measurement
 
@@ -76,14 +92,16 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 
 ## Current status
 
-Both CUDA images have been run successfully on the Fedora host with GPU access, and both returned the expected sentiment predictions. Docker-reported local image sizes show that the after image is 6,409,483,296 bytes (about 31.0%) smaller in this measurement. Three fresh-container runs were used for the timing medians below. The before image downloads weights from Hugging Face for each run, while the after image loads its baked-in weights. These are container-to-model-ready measurements, not cold image-pull measurements. Docker's local image size is not the same as compressed registry transfer size.
+Both CUDA images have been run successfully on the Fedora host with GPU access, and both returned the expected sentiment predictions. Docker-reported local image sizes show that the after image is 6,409,483,296 bytes (about 31.0%) smaller in this measurement. Three fresh-container runs were used for the model-ready timing medians below. Three Podman pulls into separate empty storage roots were used for the cold-client pull medians. The local registry and host file cache were warm, and the pull timings include local image storage and unpacking; they do not represent a cold registry or an internet pull. Docker's local image size is not the same as compressed registry transfer size.
 
-| Image | Local image size | Median app startup (`MODEL_READY`) | Median total container time (`/usr/bin/time`) |
-| --- | ---: | ---: | ---: |
-| `tf-before` | 20,673,816,434 bytes | 30.98 s | 32.37 s |
-| `tf-after` | 14,264,333,138 bytes | 2.60 s | 3.59 s |
+| Image | Local image size | Median app startup (`MODEL_READY`) | Median total container time (`/usr/bin/time`) | Median cold-client pull from local registry |
+| --- | ---: | ---: | ---: | ---: |
+| `tf-before` | 20,673,816,434 bytes | 30.98 s | 32.37 s | 98.03 s |
+| `tf-after` | 14,264,333,138 bytes | 2.60 s | 3.59 s | 12.92 s |
 
-In this three-run sample, the optimized image reached model-ready about 91.6% sooner by the app timer (30.98 s to 2.60 s). Total container time fell about 88.9% (32.37 s to 3.59 s). The before timings include a network fetch from Hugging Face and can vary with network conditions; run more trials for a stronger benchmark. A controlled cold image-pull comparison has not been measured yet.
+In the three-run sample, the optimized image reached model-ready about 91.6% sooner by the app timer (30.98 s to 2.60 s). Total container time fell about 88.9% (32.37 s to 3.59 s). Median cold-client pull time from the local registry fell about 86.8% (98.03 s to 12.92 s). The before app-startup timings include a network fetch from Hugging Face and can vary with network conditions.
+
+The cold-client pull samples were 140.94, 87.67, and 98.03 seconds for `tf-before`, and 24.78, 12.92, and 10.80 seconds for `tf-after`.
 
 ## Project checklist
 
@@ -91,9 +109,9 @@ In this three-run sample, the optimized image reached model-ready about 91.6% so
 - [x] Pin the model revision and package versions used by the builds.
 - [x] Build and run both images with NVIDIA GPU access; verify sentiment predictions.
 - [x] Record local image sizes and three-run container-to-model-ready medians.
-- [ ] Measure cold image-pull time on a clean Docker engine or VM.
+- [x] Compare three cold-client Podman pulls into separate empty stores from the same local registry.
 - [ ] Pin CUDA base images by digest and lock transitive Python dependencies for stricter rebuild reproducibility.
 
 ## Accomplishment report
 
-Today, I configured NVIDIA GPU support on Fedora and confirmed that both Transformers inference images run on the RTX 3050. I compared the images and found that the optimized image was about 31% smaller and reached model-ready in a median of 2.60 seconds, compared with 30.98 seconds for the baseline. I documented the build and benchmark process, including that the baseline downloads model weights at startup while the optimized image includes them in the image.
+Today, I configured NVIDIA GPU support on Fedora and confirmed that both Transformers inference images run on the RTX 3050. The optimized image was about 31% smaller, reached model-ready in 2.60 seconds versus 30.98 seconds, and had a 12.92-second median cold-client pull versus 98.03 seconds for the baseline. I documented the build, GPU validation, and benchmarks, including the limitations of local-registry pull measurements.
