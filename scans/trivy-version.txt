@@ -1,0 +1,3 @@
+Version: 0.69.3
+Vulnerability DB:
+  Version: 2

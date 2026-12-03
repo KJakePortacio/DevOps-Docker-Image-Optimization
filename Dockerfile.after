@@ -33,4 +33,10 @@ ENV PATH="/opt/venv/bin:$PATH" \
     HF_HUB_OFFLINE=1
 WORKDIR /app
 COPY app.py .
+
+RUN groupadd --gid 1001 inference \
+    && useradd --uid 1001 --gid 1001 --no-log-init --create-home --shell /usr/sbin/nologin inference \
+    && (getent group render >/dev/null || groupadd --system render) \
+    && usermod -aG video,render inference
+USER inference
 ENTRYPOINT ["python", "app.py"]

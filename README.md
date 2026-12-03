@@ -1,5 +1,9 @@
 # GPU Inference Docker Image Optimization
 
+**Author:** Khristian Jake Portacio
+
+**Date:** 2026-12-03
+
 This project compares two ways to package a small Hugging Face Transformers sentiment model for NVIDIA GPU inference.
 
 ## What the two images demonstrate
@@ -16,6 +20,43 @@ The optimized image deliberately bakes the small model into the image to make st
 ## CUDA and image choice
 
 Both Dockerfiles use CUDA 13.2 with PyTorch 2.15.0. The `devel` base includes development components for building CUDA extensions; the final runtime image does not need those tools for this inference app. NVIDIA publishes versioned [CUDA runtime and devel image tags](https://hub.docker.com/r/nvidia/cuda/tags?name=13.2.0-ubuntu24.04), and PyTorch documents its [CUDA build compatibility](https://github.com/pytorch/pytorch/blob/main/RELEASE.md). The host needs a working NVIDIA driver and NVIDIA Container Toolkit. The application checks `torch.cuda.is_available()`, moves the model and inputs to CUDA when available, and prints the selected device.
+
+## Dependency verification
+
+`requirements.txt` lists the direct dependencies. `requirements.lock` pins the full dependency set used by both Docker builds. The requested versions are published: [torch 2.15.0](https://pypi.org/project/torch/2.15.0/) has a CPython 3.12 Linux wheel, [transformers 5.24.1](https://pypi.org/project/transformers/5.24.1/) supports Python 3.11+ and PyTorch 2.6+, and [regex 2026.11.30](https://pypi.org/project/regex/2026.11.30/) was published on Nov 30, 2026.
+
+Run the resolver check in a networked environment with access to PyPI:
+
+```sh
+./scripts/verify-deps.sh
+```
+
+The script creates a temporary virtual environment and asks pip to resolve every pin in `requirements.lock` without installing the large packages. The Docker builds separately install the complete lock into a new virtual environment.
+
+## Runtime hardening
+
+The final stage of `Dockerfile.after` creates `inference` with UID/GID 1001, adds it to the `video` and `render` groups, and switches to it with `USER inference` after the application and model files are copied. The model cache and virtual environment remain root-owned and readable by the app. `HF_HUB_OFFLINE=1` keeps model loading local.
+
+Check the configured identity with:
+
+```sh
+docker run --rm --gpus all --entrypoint id tf-after
+```
+
+If the GPU is not visible, pass the host's render group with `--group-add "$(getent group render | cut -d: -f2)"`.
+
+## CVE scans and triage
+
+The included Trivy `0.69.3` reports were generated on Dec 3, 2026, against the images built with Ubuntu snapshot `20261201T000000Z`. `scripts/scan.sh` writes the text reports and JSON copies. The raw reports and per-CVE reachability notes are in [`scans/`](scans/) and [`scans/TRIAGE.md`](scans/TRIAGE.md).
+
+| Image | HIGH | CRITICAL | Findings by image component |
+| --- | ---: | ---: | --- |
+| `tf-before` | 1,837 | 116 | 1,927 Ubuntu OS findings and 26 Go binary findings |
+| `tf-after` | 6 | 0 | 6 Ubuntu OS findings; no Python package or Go binary findings |
+
+The multi-stage build removes the `linux-libc-dev` findings and the Nsight Compute Go binary findings. The six findings left in `tf-after` affect `apt`, `libapt-pkg6.0t64`, `libssl3t64`, and `openssl`; they are three CVEs in the Ubuntu base packages. The triage table records each severity and reported fixed version. It assesses reachability from the app code and offline configuration; it is a static review, not runtime tracing.
+
+The current snapshot retains packages with published fixes. See the recommended snapshot update in [`scans/TRIAGE.md`](scans/TRIAGE.md), then rebuild and rescan if you want the final image to pick those fixes up. Scanner findings can change as the Trivy vulnerability database is updated, so record the scan date and tool version with each refresh.
 
 ## Build
 
@@ -118,7 +159,10 @@ The three cold-client pull samples were 103.95, 111.88, and 110.14 seconds for `
 - [x] Compare three cold-client Podman pulls into separate empty stores from the same local registry.
 - [x] Pin CUDA base images by digest.
 - [x] Lock Python package versions, including transitive dependencies, in `requirements.lock`.
+- [x] Verify the requested PyTorch, Transformers, and regex versions are published and resolve the lock in a fresh environment.
 - [x] Pin Ubuntu APT package selection to a dated archive snapshot.
+- [x] Run Trivy scans for both images and triage the HIGH/CRITICAL findings.
+- [x] Run the optimized image as UID 1001 with `video` and `render` group membership.
 - [x] Document the pinned build inputs and the limits of byte-for-byte reproducibility.
 
 Optional follow-up: pin Python package artifact hashes and compare independent clean builds if byte-for-byte identical images are required.
