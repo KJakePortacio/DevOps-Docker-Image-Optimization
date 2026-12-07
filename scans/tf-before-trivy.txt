@@ -4,7 +4,7 @@ Report Summary
 ┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┐
 │                                      Target                                      │    Type    │ Vulnerabilities │
 ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
-│ tf-before (ubuntu 24.04)                                                         │   ubuntu   │      1927       │
+│ localhost:5000/tf-before:review (ubuntu 24.04)                                   │   ubuntu   │      1982       │
 ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
 │ opt/nvidia/nsight-compute/2026.1.0/host/target-linux-x64/python/lib/python3.12/- │ python-pkg │        0        │
 │ site-packages/pip-24.0.dist-info/METADATA                                        │            │                 │
@@ -180,9 +180,9 @@ Legend:
 - '0': Clean (no security findings detected)
 
 
-tf-before (ubuntu 24.04)
-========================
-Total: 1927 (HIGH: 1812, CRITICAL: 115)
+localhost:5000/tf-before:review (ubuntu 24.04)
+==============================================
+Total: 1982 (HIGH: 1863, CRITICAL: 119)
 
 ┌──────────────────┬─────────────────┬──────────┬──────────┬───────────────────┬────────────────────┬──────────────────────────────────────────────────────────────┐
 │     Library      │  Vulnerability  │ Severity │  Status  │ Installed Version │   Fixed Version    │                            Title                             │
@@ -275,6 +275,10 @@ Total: 1927 (HIGH: 1812, CRITICAL: 115)
 │                  │ CVE-2026-139590 │          │          │                   │                    │ kernel: kernel: Denial of service via race condition during  │
 │                  │                 │          │          │                   │                    │ connection teardown in...                                    │
 │                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-139590                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-139801 │          │          │                   │                    │ kernel: kernel: Denial of service via missing state          │
+│                  │                 │          │          │                   │                    │ validation in KVM nested...                                  │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-139801                  │
 │                  ├─────────────────┤          ├──────────┤                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
 │                  │ CVE-2026-23216  │          │ fixed    │                   │ 6.8.0-117.117      │ kernel: scsi: target: iscsi: Fix use-after-free in           │
 │                  │                 │          │          │                   │                    │ iscsit_dec_conn_usage_count()                                │
@@ -626,6 +630,18 @@ Total: 1927 (HIGH: 1812, CRITICAL: 115)
 │                  │ CVE-2026-99676  │          │          │                   │                    │ kernel: kernel: Denial of Service via improper socket        │
 │                  │                 │          │          │                   │                    │ reference count memory ordering...                           │
 │                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99676                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99852  │          │          │                   │                    │ kernel: kernel: Denial of Service via improper plug cleanup  │
+│                  │                 │          │          │                   │                    │ in NVMe target...                                            │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99852                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99890  │          │          │                   │                    │ kernel: kernel: Denial of Service via integer overflow in    │
+│                  │                 │          │          │                   │                    │ Ceph metadata reply...                                       │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99890                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99896  │          │          │                   │                    │ kernel: kernel: Out-of-bounds write via integer overflow in  │
+│                  │                 │          │          │                   │                    │ Ceph readdir reply handling...                               │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99896                   │
 │                  ├─────────────────┼──────────┤          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
 │                  │ CVE-2022-50240  │ HIGH     │          │                   │                    │ kernel: binder: fix UAF of alloc->vma in race with munmap()  │
 │                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2022-50240                   │
@@ -1843,6 +1859,86 @@ Total: 1927 (HIGH: 1812, CRITICAL: 115)
 │                  │ CVE-2026-139742 │          │          │                   │                    │ kernel: kernel: sun6i-dma: Denial of Service via             │
 │                  │                 │          │          │                   │                    │ use-after-free in error handling paths...                    │
 │                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-139742                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-139770 │          │          │                   │                    │ kernel: kernel: Denial of Service via invalid lock modes in  │
+│                  │                 │          │          │                   │                    │ DLM recovery...                                              │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-139770                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-139775 │          │          │                   │                    │ kernel: kernel: microblaze: privilege escalation via         │
+│                  │                 │          │          │                   │                    │ improper ptrace register modification                        │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-139775                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-139782 │          │          │                   │                    │ kernel: kernel: Denial of service via out-of-bounds write in │
+│                  │                 │          │          │                   │                    │ comedi addi_apci_3xxx driver...                              │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-139782                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-139786 │          │          │                   │                    │ kernel: kernel: Privilege escalation via sequence counter    │
+│                  │                 │          │          │                   │                    │ overflow in per-VMA lock tracking...                         │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-139786                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-139788 │          │          │                   │                    │ kernel: kernel: privilege escalation via race condition in   │
+│                  │                 │          │          │                   │                    │ CIPSO socket option handling...                              │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-139788                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-139792 │          │          │                   │                    │ kernel: kernel: ALSA: privilege escalation via O_APPEND on   │
+│                  │                 │          │          │                   │                    │ OSS streams                                                  │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-139792                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-139795 │          │          │                   │                    │ kernel: kernel: mana: Denial of Service via unhandled        │
+│                  │                 │          │          │                   │                    │ throttled event notifications                                │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-139795                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142790 │          │          │                   │                    │ kernel: kernel: Denial of service via out-of-bounds read in  │
+│                  │                 │          │          │                   │                    │ SMB client                                                   │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142790                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142808 │          │          │                   │                    │ kernel: kernel: Denial of service via out-of-bounds memory   │
+│                  │                 │          │          │                   │                    │ access in Logitech HID...                                    │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142808                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142815 │          │          │                   │                    │ kernel: kernel: ksmbd: Denial of service via untracked TCP   │
+│                  │                 │          │          │                   │                    │ write queues                                                 │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142815                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142820 │          │          │                   │                    │ kernel: kernel: Denial of Service via buffer overflow in     │
+│                  │                 │          │          │                   │                    │ KGDB memory read...                                          │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142820                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142844 │          │          │                   │                    │ kernel: kernel: Denial of service via unvalidated rate index │
+│                  │                 │          │          │                   │                    │ in MediaTek Wi-Fi...                                         │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142844                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142870 │          │          │                   │                    │ kernel: kernel: information disclosure via improper extended │
+│                  │                 │          │          │                   │                    │ attribute validation in ntfs3                                │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142870                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142901 │          │          │                   │                    │ kernel: kernel: Use-after-free in logitech-hidpp driver via  │
+│                  │                 │          │          │                   │                    │ probe failure                                                │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142901                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142907 │          │          │                   │                    │ kernel: kernel: Denial of Service via Bluetooth L2CAP        │
+│                  │                 │          │          │                   │                    │ use-after-free                                               │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142907                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142910 │          │          │                   │                    │ kernel: kernel: Use-after-free flaw via concurrent ALSA PCM  │
+│                  │                 │          │          │                   │                    │ buffer synchronization                                       │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142910                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142913 │          │          │                   │                    │ kernel: kernel: Denial of Service via use-after-free in ALSA │
+│                  │                 │          │          │                   │                    │ PCM subsystem                                                │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142913                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142918 │          │          │                   │                    │ kernel: kernel: Denial of Service via use-after-free in      │
+│                  │                 │          │          │                   │                    │ Adreno GPU power management...                               │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142918                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142924 │          │          │                   │                    │ kernel: kernel: Denial of service via use-after-free in      │
+│                  │                 │          │          │                   │                    │ siw_get_base_qp()                                            │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142924                  │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-142930 │          │          │                   │                    │ kernel: kernel: Use-after-free via stale pointer access in   │
+│                  │                 │          │          │                   │                    │ ath12k Wi-Fi driver                                          │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-142930                  │
 │                  ├─────────────────┤          ├──────────┤                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
 │                  │ CVE-2026-22984  │          │ fixed    │                   │ 6.8.0-117.117      │ kernel: libceph: prevent potential out-of-bounds reads in    │
 │                  │                 │          │          │                   │                    │ handle_auth_done()                                           │
@@ -7416,6 +7512,130 @@ Total: 1927 (HIGH: 1812, CRITICAL: 115)
 │                  │ CVE-2026-99807  │          │          │                   │                    │ In the Linux kernel, the following vulnerability has been    │
 │                  │                 │          │          │                   │                    │ resolved: B...                                               │
 │                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99807                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99812  │          │          │                   │                    │ kernel: kernel: Denial of Service via slab out-of-bounds     │
+│                  │                 │          │          │                   │                    │ write in NTFS3                                               │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99812                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99813  │          │          │                   │                    │ kernel: kernel: Denial of Service via crafted NTFS image     │
+│                  │                 │          │          │                   │                    │ mount in ntfs3...                                            │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99813                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99814  │          │          │                   │                    │ kernel: kernel: Denial of Service via out-of-bounds read in  │
+│                  │                 │          │          │                   │                    │ ntfs3                                                        │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99814                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99815  │          │          │                   │                    │ kernel: kernel: information disclosure via crafted extended  │
+│                  │                 │          │          │                   │                    │ attributes in ntfs3                                          │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99815                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99816  │          │          │                   │                    │ kernel: kernel: Denial of service via use-after-free in the  │
+│                  │                 │          │          │                   │                    │ NTFS3 file system...                                         │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99816                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99819  │          │          │                   │                    │ kernel: kernel: Denial of Service via out-of-bounds read in  │
+│                  │                 │          │          │                   │                    │ NTFS3 file system...                                         │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99819                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99820  │          │          │                   │                    │ kernel: kernel: ocfs2: Denial of Service via crafted file    │
+│                  │                 │          │          │                   │                    │ system image                                                 │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99820                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99821  │          │          │                   │                    │ kernel: kernel: Denial of Service via out-of-bounds write in │
+│                  │                 │          │          │                   │                    │ Ceph encrypted symlink...                                    │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99821                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99822  │          │          │                   │                    │ kernel: kernel: Denial of Service via use-after-free in SCTP │
+│                  │                 │          │          │                   │                    │ connection wait                                              │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99822                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99835  │          │          │                   │                    │ kernel: kernel: Use-after-free in packet sockets via         │
+│                  │                 │          │          │                   │                    │ oversized transmit ring frames                               │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99835                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99851  │          │          │                   │                    │ kernel: kernel: Denial of Service via memory leak during     │
+│                  │                 │          │          │                   │                    │ NVMe target authentication...                                │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99851                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99854  │          │          │                   │                    │ kernel: kernel: Denial of Service via use-after-free in      │
+│                  │                 │          │          │                   │                    │ nvmet-fc                                                     │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99854                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99857  │          │          │                   │                    │ kernel: kernel: Information disclosure via failed NVMe over  │
+│                  │                 │          │          │                   │                    │ Fibre Channel target read...                                 │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99857                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99858  │          │          │                   │                    │ kernel: kernel: Denial of Service via out-of-bounds write in │
+│                  │                 │          │          │                   │                    │ nvmet-rdma                                                   │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99858                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99860  │          │          │                   │                    │ kernel: kernel: IPsec authentication bypass via fragmented   │
+│                  │                 │          │          │                   │                    │ packet reassembly                                            │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99860                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99861  │          │          │                   │                    │ kernel: kernel: Denial of Service via out-of-bounds write in │
+│                  │                 │          │          │                   │                    │ ntfs3                                                        │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99861                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99862  │          │          │                   │                    │ kernel: kernel: Denial of Service via crafted NTFS image     │
+│                  │                 │          │          │                   │                    │ mount in ntfs3...                                            │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99862                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99863  │          │          │                   │                    │ kernel: kernel: fs/ntfs3: Out-of-bounds write via crafted    │
+│                  │                 │          │          │                   │                    │ journal log record                                           │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99863                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99889  │          │          │                   │                    │ kernel: kernel: ceph: Memory corruption via malformed        │
+│                  │                 │          │          │                   │                    │ extended attribute name lengths                              │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99889                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99891  │          │          │                   │                    │ kernel: kernel: ceph: Denial of Service via integer wrap in  │
+│                  │                 │          │          │                   │                    │ ceph_mdsmap_decode()                                         │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99891                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99894  │          │          │                   │                    │ kernel: kernel: libceph: Denial of Service via uninitialized │
+│                  │                 │          │          │                   │                    │ memory in CRUSH weight-set...                                │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99894                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99895  │          │          │                   │                    │ kernel: kernel: Denial of Service via malformed bucket       │
+│                  │                 │          │          │                   │                    │ entries in libceph                                           │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99895                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99901  │          │          │                   │                    │ kernel: kernel: Denial of Service via out-of-bounds read in  │
+│                  │                 │          │          │                   │                    │ libceph                                                      │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99901                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99902  │          │          │                   │                    │ kernel: kernel: Denial of Service via out-of-bounds read in  │
+│                  │                 │          │          │                   │                    │ libceph                                                      │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99902                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99904  │          │          │                   │                    │ kernel: kernel: Denial of Service via buffer overflow in     │
+│                  │                 │          │          │                   │                    │ Ceph file system...                                          │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99904                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99915  │          │          │                   │                    │ kernel: kernel: memory corruption via premature page table   │
+│                  │                 │          │          │                   │                    │ walk termination                                             │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99915                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99943  │          │          │                   │                    │ kernel: kernel: Denial of Service via stack buffer overflow  │
+│                  │                 │          │          │                   │                    │ in ipmr                                                      │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99943                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99950  │          │          │                   │                    │ kernel: kernel: Denial of Service via race condition in      │
+│                  │                 │          │          │                   │                    │ ucount resource limit...                                     │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99950                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99957  │          │          │                   │                    │ kernel: kernel: Denial of Service via out-of-bounds write in │
+│                  │                 │          │          │                   │                    │ the IOSM driver...                                           │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99957                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99979  │          │          │                   │                    │ kernel: kernel: Denial of Service via use-after-free in IPv6 │
+│                  │                 │          │          │                   │                    │ address management                                           │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99979                   │
+│                  ├─────────────────┤          │          │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-99990  │          │          │                   │                    │ kernel: kernel: Denial of service via use-after-free in ALSA │
+│                  │                 │          │          │                   │                    │ emux driver                                                  │
+│                  │                 │          │          │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-99990                   │
 │                  ├─────────────────┤          ├──────────┤                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
 │                  │ CVE-2026-99999  │          │ fixed    │                   │ 6.8.0-149.149      │ kernel: ipv4: validate checksum_start before completing      │
 │                  │                 │          │          │                   │                    │ checksum                                                     │

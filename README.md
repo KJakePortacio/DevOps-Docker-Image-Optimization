@@ -2,7 +2,7 @@
 
 **Author:** Khristian Jake Portacio
 
-**Date:** 2026-12-03
+**Date:** 2026-12-07
 
 This project compares two ways to package a small Hugging Face Transformers sentiment model for NVIDIA GPU inference.
 
@@ -62,7 +62,7 @@ The current snapshot retains packages with published fixes. See the recommended 
 
 ## Continuous integration
 
-`.github/workflows/docker.yml` runs Hadolint on both Dockerfiles, resolves every pin in `requirements.lock`, builds both images, and scans them with Trivy `0.69.3`. The workflow fails if `tf-after` exceeds six HIGH/CRITICAL package findings, matching the checked-in 1,953-to-6 comparison. The gate counts package-vulnerability rows, so the six rows in `tf-after` represent three unique CVEs appearing in two packages each.
+`.github/workflows/docker.yml` runs Hadolint on both Dockerfiles, resolves every pin in `requirements.lock`, builds both images, and scans them with Trivy `0.69.3`. The workflow fails if `tf-after` exceeds six HIGH/CRITICAL package findings, matching the checked-in 2,008-to-6 comparison. The gate counts package-vulnerability rows, so the six rows in `tf-after` represent three unique CVEs appearing in two packages each.
 
 The image-scan job defaults to a Linux x64 self-hosted runner labeled `docker-large`, with Docker/buildx, network access, and at least 50 GB of free disk space. A standard GitHub-hosted Ubuntu runner has 14 GB storage, which is too small for this build. The workflow skips image builds for fork pull requests; lint and dependency resolution still run on GitHub-hosted runners. For a Team or Enterprise organization that has a larger runner, set the repository variable `IMAGE_SCAN_RUNNER` to the JSON array `["ubuntu-24.04-8core"]`. See [GitHub's larger-runner reference](https://docs.github.com/en/actions/reference/runners/larger-runners) and [runner selection documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job).
 
@@ -166,7 +166,7 @@ The `/opt/venv` layer contains all Python packages in one Docker layer. A direct
 
 These package-level measures are component estimates from different accounting sources and are not additive with Docker's image-level size. The script prints the commands and directory sizes again for any rebuilt image.
 
-The local image size and Docker history sum are separate Docker measurements. Trivy's checked-in metadata sums to 8,988,711,936 bytes (8.989 GB) of layer payload, a useful compressed-payload estimate. Docker history and local Trivy data are not registry measurements; exact layer bytes depend on the published manifest and shared layers. Buildx adds provenance attestations by default, which can make the tag point to an OCI index with child manifests instead of a manifest with top-level `layers` ([Buildx documentation](https://docs.docker.com/build/metadata/attestations/)). For the local HTTP registry used above, select the Linux/amd64 child manifest, then sum its compressed layer blobs:
+The local image size and Docker history sum are separate Docker measurements. Trivy's checked-in metadata reports 8,988,711,936 bytes (8.989 GB) of scanned layer data for `tf-after`; this is not the registry's compressed layer total. Buildx adds provenance attestations by default, which can make a tag point to an OCI index with child manifests instead of a manifest with top-level `layers` ([Buildx documentation](https://docs.docker.com/build/metadata/attestations/)). For the local HTTP registry used above, select the Linux/amd64 child manifest, then sum its compressed layer blobs:
 
 ```sh
 for image in tf-before tf-after; do
@@ -184,6 +184,15 @@ done
 
 This sums all layer blobs referenced by each selected image manifest. A pull may transfer fewer bytes when the host or registry already has shared layers. The published `review` tags in this example are local-registry tags; rerun the command after publishing to the registry whose transfer size you want to report.
 
+Measured from the published `:review` tags on 2026-12-07, the Linux/amd64 manifests contain:
+
+| Image | Compressed layer bytes |
+| --- | ---: |
+| `tf-before` | 7,131,380,028 |
+| `tf-after` | 5,212,851,838 |
+
+These totals sum the compressed layer blobs referenced by each manifest; they exclude the config and manifest objects. The `tf-after` push reused blobs already present from `tf-before`, so bytes transferred during that push were lower. A cold pull into an empty image store may need the full listed layer payload, while existing client or registry layers can reduce transfer.
+
 ## Previous prototype measurement
 
 An earlier CPU-only prototype pulled from a registry container running on the same machine. Its observed times were 53.748 seconds for `tf-before` and 6.289 seconds for `tf-after`. The Docker output included `Already exists` layers and `Mounted from tf-before`, so those times were affected by shared or cached layers. They are retained as historical local-registry observations and are **not** a controlled cold-start comparison or a result for the CUDA images above.
@@ -199,7 +208,7 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 
 ## Current status
 
-After pinning the Ubuntu APT snapshot, both images were rebuilt and run successfully on the Fedora host with GPU access. They selected CUDA and returned the expected sentiment predictions. Three fresh-container runs were used for the updated model-ready and total-container medians, and three pulls into separate fresh Podman stores were used for the updated cold-client pull medians below. Docker's local image size is not the same as compressed registry transfer size.
+After pinning the Ubuntu APT snapshot, both images were rebuilt and run successfully on the Fedora host with GPU access. They selected CUDA and returned the expected sentiment predictions. Three fresh-container runs were used for the updated model-ready and total-container medians, and three pulls into separate fresh Podman stores were used for the updated cold-client pull medians below. Docker's local image size is distinct from the compressed layer payload measured from the published manifests above.
 
 | Image | Local image size | Median app startup (`MODEL_READY`) | Median total container time (`/usr/bin/time`) | Median cold-client pull from local registry |
 | --- | ---: | ---: | ---: | ---: |
@@ -224,10 +233,10 @@ The three cold-client pull samples were 103.95, 111.88, and 110.14 seconds for `
 - [x] Run Trivy scans for both images and triage the HIGH/CRITICAL findings.
 - [x] Run the optimized image as UID 1001 with `video` and `render` group membership.
 - [x] Add Hadolint, dependency resolution, and Trivy CVE budget checks in GitHub Actions.
-- [x] Record image layer and package composition estimates and preserve the commit sequence for source ZIPs.
+- [x] Record image layer/package composition and compressed manifest layer sizes; keep the full commit history in Git.
 - [x] Make `scripts/scan.sh` report missing images with build commands before running Trivy.
 - [x] Document the pinned build inputs and the limits of byte-for-byte reproducibility.
-- [ ] Record exact compressed registry transfer bytes after publishing to a configured image registry.
+- [x] Record compressed layer payload from the published Linux/amd64 registry manifests.
 
 Optional follow-up: pin Python package artifact hashes and compare independent clean builds if byte-for-byte identical images are required.
 
@@ -235,4 +244,4 @@ Optional follow-up: pin Python package artifact hashes and compare independent c
 
 Today, I pinned the CUDA base images, Python package versions, model revision, and Ubuntu APT snapshot, then rebuilt both Transformers inference images. Both images ran on the RTX 3050 and returned the expected predictions; the optimized image was about 31% smaller and reached model-ready in a median of 2.71 seconds versus 55.50 seconds for the baseline. I refreshed the report with three-run startup and local-registry pull medians, noting that the pull benchmark used a warm local registry and host cache.
 
-On 2026-12-07, I added the naive-baseline caveat, a CI workflow with a six-finding Trivy budget, a clear image preflight in `scan.sh`, and a portable commit-history file. I also recorded Docker layer and package-size estimates; the exact registry transfer size still requires a published image reference.
+On 2026-12-07, I added the naive-baseline caveat, a CI workflow with a six-finding Trivy budget, and a clear image preflight in `scan.sh`. I restored the full GitHub commit history on `main` and removed the manual revision-history file. I also recorded Docker layer/package estimates and measured compressed Linux/amd64 layer payloads from the published local-registry manifests.
