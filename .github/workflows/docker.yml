@@ -1,0 +1,89 @@
+name: Docker checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-resolve:
+    name: Dockerfile lint and dependency resolution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint Dockerfiles with Hadolint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile.before
+
+      - name: Lint optimized Dockerfile with Hadolint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile.after
+
+      - name: Resolve every pinned Python dependency
+        run: ./scripts/verify-deps.sh
+
+  image-scan:
+    name: Build images and enforce CVE budget
+    needs: lint-and-resolve
+    # The optimized image is 14.26 GB locally; its build stage needs additional disk.
+    # Set IMAGE_SCAN_RUNNER to a JSON array to use another appropriately sized runner.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ${{ fromJSON(vars.IMAGE_SCAN_RUNNER || '["self-hosted","linux","x64","docker-large"]') }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build baseline image
+        run: docker buildx build --pull --load -f Dockerfile.before -t tf-before .
+
+      - name: Scan baseline image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: 0.69.3
+          image-ref: tf-before
+          format: json
+          output: scans/tf-before-ci.json
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          exit-code: "0"
+
+      - name: Free baseline image build storage
+        run: |
+          docker image rm tf-before
+          docker buildx prune --all --force
+
+      - name: Build optimized image
+        run: docker buildx build --pull --load -f Dockerfile.after -t tf-after .
+
+      - name: Scan optimized image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: 0.69.3
+          image-ref: tf-after
+          format: json
+          output: scans/tf-after-ci.json
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          exit-code: "0"
+
+      - name: Enforce optimized-image finding budget
+        run: python3 scripts/check-cve-budget.py scans/tf-before-ci.json scans/tf-after-ci.json --max-after 6
+
+      - name: Upload Trivy reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-reports-${{ github.run_id }}
+          path: scans/*-ci.json
+          if-no-files-found: ignore
+          retention-days: 30

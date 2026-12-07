@@ -3,6 +3,7 @@ FROM nvidia/cuda:13.2.0-cudnn-devel-ubuntu24.04@sha256:9a8b00be0596b5a2a088249ef
 
 ARG UBUNTU_SNAPSHOT
 ENV DEBIAN_FRONTEND=noninteractive
+# hadolint ignore=DL3008
 RUN printf 'APT::Snapshot "%s";\n' "$UBUNTU_SNAPSHOT" > /etc/apt/apt.conf.d/50snapshot \
     && apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-pip python3-venv \

@@ -17,6 +17,8 @@ This project compares two ways to package a small Hugging Face Transformers sent
 
 The optimized image deliberately bakes the small model into the image to make startup independent of Hugging Face availability. This increases the image by the model's weight size, but avoids downloading weights at runtime. Mounting a persistent Hugging Face cache is another option when images should stay smaller and hosts can retain model files. Lazy image pulling can defer fetching image layers, but requires a compatible snapshotter and is not configured in this project. See [Hugging Face model cache documentation](https://huggingface.co/docs/transformers/v4.57.1/en/installation) and [Docker lazy pulling](https://docs.docker.com/engine/storage/containerd/).
 
+The before image was constructed as a naive starting point. A more realistic baseline would use a multi-stage single-engine build without model baking.
+
 ## CUDA and image choice
 
 Both Dockerfiles use CUDA 13.2 with PyTorch 2.15.0. The `devel` base includes development components for building CUDA extensions; the final runtime image does not need those tools for this inference app. NVIDIA publishes versioned [CUDA runtime and devel image tags](https://hub.docker.com/r/nvidia/cuda/tags?name=13.2.0-ubuntu24.04), and PyTorch documents its [CUDA build compatibility](https://github.com/pytorch/pytorch/blob/main/RELEASE.md). The host needs a working NVIDIA driver and NVIDIA Container Toolkit. The application checks `torch.cuda.is_available()`, moves the model and inputs to CUDA when available, and prints the selected device.
@@ -47,7 +49,7 @@ If the GPU is not visible, pass the host's render group with `--group-add "$(get
 
 ## CVE scans and triage
 
-The included Trivy `0.69.3` reports were generated on Dec 3, 2026, against the images built with Ubuntu snapshot `20261201T000000Z`. `scripts/scan.sh` writes the text reports and JSON copies. The raw reports and per-CVE reachability notes are in [`scans/`](scans/) and [`scans/TRIAGE.md`](scans/TRIAGE.md).
+The included Trivy `0.69.3` reports were generated on Dec 3, 2026, against the images built with Ubuntu snapshot `20261201T000000Z`. `scripts/scan.sh` checks that both images exist before writing text reports and JSON copies; when an image is missing, it prints that image's build command and exits before scanning. The raw reports and per-CVE reachability notes are in [`scans/`](scans/) and [`scans/TRIAGE.md`](scans/TRIAGE.md).
 
 | Image | HIGH | CRITICAL | Findings by image component |
 | --- | ---: | ---: | --- |
@@ -57,6 +59,12 @@ The included Trivy `0.69.3` reports were generated on Dec 3, 2026, against the i
 The multi-stage build removes the `linux-libc-dev` findings and the Nsight Compute Go binary findings. The six findings left in `tf-after` affect `apt`, `libapt-pkg6.0t64`, `libssl3t64`, and `openssl`; they are three CVEs in the Ubuntu base packages. The triage table records each severity and reported fixed version. It assesses reachability from the app code and offline configuration; it is a static review, not runtime tracing.
 
 The current snapshot retains packages with published fixes. See the recommended snapshot update in [`scans/TRIAGE.md`](scans/TRIAGE.md), then rebuild and rescan if you want the final image to pick those fixes up. Scanner findings can change as the Trivy vulnerability database is updated, so record the scan date and tool version with each refresh.
+
+## Continuous integration
+
+`.github/workflows/docker.yml` runs Hadolint on both Dockerfiles, resolves every pin in `requirements.lock`, builds both images, and scans them with Trivy `0.69.3`. The workflow fails if `tf-after` exceeds six HIGH/CRITICAL package findings, matching the checked-in 1,953-to-6 comparison. The gate counts package-vulnerability rows, so the six rows in `tf-after` represent three unique CVEs appearing in two packages each.
+
+The image-scan job defaults to a Linux x64 self-hosted runner labeled `docker-large`, with Docker/buildx, network access, and at least 50 GB of free disk space. A standard GitHub-hosted Ubuntu runner has 14 GB storage, which is too small for this build. The workflow skips image builds for fork pull requests; lint and dependency resolution still run on GitHub-hosted runners. For a Team or Enterprise organization that has a larger runner, set the repository variable `IMAGE_SCAN_RUNNER` to the JSON array `["ubuntu-24.04-8core"]`. See [GitHub's larger-runner reference](https://docs.github.com/en/actions/reference/runners/larger-runners) and [runner selection documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job).
 
 ## Build
 
@@ -125,6 +133,48 @@ for run in 1 2 3; do
 done
 ```
 
+## Image composition and registry transfer size
+
+Run the breakdown script against a locally built image to print Docker's layer history and estimate the major installed components:
+
+```sh
+./scripts/image-breakdown.sh tf-after
+```
+
+The current `tf-after` image reports 14,264,415,792 bytes (14.264 GB) from `docker image inspect`. Its Docker history layer-size entries sum to about 9.052 GB on this daemon:
+
+| Image component | Approximate size | Measurement |
+| --- | ---: | --- |
+| CUDA runtime and Ubuntu base layers | 2.817 GB | Docker history layer sizes, including cuDNN |
+| Final Ubuntu/Python runtime install | 45.4 MB | Docker history `RUN apt-get install` layer |
+| Python environment layer | 5.920 GB | Docker history `COPY /opt/venv` layer |
+| Model cache | 268.2 MB | Docker history `COPY /opt/huggingface` layer |
+| App and inference user | 65.5 KB | Docker history `COPY app.py` and user setup layers |
+| **Total history layer sizes** | **9.052 GB** | Sum of Docker history layer sizes |
+
+The `/opt/venv` layer contains all Python packages in one Docker layer. A directory walk inside the image estimates its main package groups as follows:
+
+| Python environment component | Approximate size | Measurement |
+| --- | ---: | --- |
+| PyTorch + Triton | 2.246 GB | Installed package directories |
+| NVIDIA/CUDA Python wheels | 3.230 GB | Installed package directories |
+| Transformers/tokenizers ecosystem | 145 MB | Transformers, tokenizers, Hub, safetensors, and hf-xet directories |
+| Remaining virtual environment | 219 MB | Other files under `/opt/venv` |
+| **Full `/opt/venv` directory** | **5.840 GB** | File-size walk |
+| Model cache | 268 MB | `/opt/huggingface` directory |
+| CUDA/NVIDIA Debian packages | 2.583 GB | Sum of `dpkg` `Installed-Size` metadata |
+
+These package-level measures are component estimates from different accounting sources and are not additive with Docker's image-level size. The script prints the commands and directory sizes again for any rebuilt image.
+
+The local image size and Docker history sum are separate Docker measurements. Trivy's checked-in metadata sums to 8,988,711,936 bytes (8.989 GB) of layer payload, a useful compressed-payload estimate. Docker history and local Trivy data are not registry measurements; exact layer bytes depend on the published manifest and shared layers. After publishing an image, query the platform-specific registry manifest:
+
+```sh
+skopeo inspect --raw docker://REGISTRY/REPOSITORY:TAG \
+  | jq '[.layers[].size] | add'
+```
+
+This sums layer blobs for a single-platform manifest; a multi-platform tag needs the manifest for the target platform. A pull may transfer fewer bytes when the host or registry already has shared layers. The local registry used for the pull benchmark is not currently running, and no remote image tag is configured, so an exact registry transfer size is not yet recorded.
+
 ## Previous prototype measurement
 
 An earlier CPU-only prototype pulled from a registry container running on the same machine. Its observed times were 53.748 seconds for `tf-before` and 6.289 seconds for `tf-after`. The Docker output included `Already exists` layers and `Mounted from tf-before`, so those times were affected by shared or cached layers. They are retained as historical local-registry observations and are **not** a controlled cold-start comparison or a result for the CUDA images above.
@@ -136,6 +186,7 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 - The optimized Dockerfile uses a [multi-stage build](https://docs.docker.com/build/building/multi-stage/) so the final image uses the CUDA runtime base rather than the larger development base.
 - Ubuntu 24.04's APT snapshot support is enabled with `UBUNTU_SNAPSHOT=20261201T000000Z`, so package selection for the Ubuntu repositories is tied to a dated archive state. See [Ubuntu's snapshot service guide](https://ubuntu.com/server/docs/how-to/software/snapshot-service/). Update this snapshot deliberately to receive newer security fixes; an old snapshot can retain packages with known vulnerabilities.
 - The build has pinned inputs for repeatable dependency selection: CUDA base image digests, Python package versions, model revision, and Ubuntu archive snapshot. `requirements.lock` does not verify Python package artifact hashes, so bit-for-bit identical rebuilds are not guaranteed. Keeping and verifying package hashes is optional additional hardening beyond this project's tested build workflow.
+- [`REVISION_HISTORY.md`](REVISION_HISTORY.md) preserves the available commit dates and subjects for source archives that do not contain `.git`.
 
 ## Current status
 
@@ -143,10 +194,10 @@ After pinning the Ubuntu APT snapshot, both images were rebuilt and run successf
 
 | Image | Local image size | Median app startup (`MODEL_READY`) | Median total container time (`/usr/bin/time`) | Median cold-client pull from local registry |
 | --- | ---: | ---: | ---: | ---: |
-| `tf-before` | 20,673,841,920 bytes | 55.50 s | 57.66 s | 110.14 s |
-| `tf-after` | 14,264,349,930 bytes | 2.71 s | 3.67 s | 76.53 s |
+| `tf-before` | 20,673,855,216 bytes | 55.50 s | 57.66 s | 110.14 s |
+| `tf-after` | 14,264,415,792 bytes | 2.71 s | 3.67 s | 76.53 s |
 
-The optimized image is 6,409,491,990 bytes (about 31.0%) smaller. In the latest three-run sample, it reached model-ready about 95.1% sooner by the app timer (55.50 s to 2.71 s), total container time fell about 93.6% (57.66 s to 3.67 s), and cold-client pull time from the local registry fell about 30.5% (110.14 s to 76.53 s). The before app-startup times include a Hugging Face download and vary with network conditions.
+The optimized image is 6,409,439,424 bytes (about 31.0%) smaller. In the latest three-run sample, it reached model-ready about 95.1% sooner by the app timer (55.50 s to 2.71 s), total container time fell about 93.6% (57.66 s to 3.67 s), and cold-client pull time from the local registry fell about 30.5% (110.14 s to 76.53 s). The before app-startup times include a Hugging Face download and vary with network conditions.
 
 The three cold-client pull samples were 103.95, 111.88, and 110.14 seconds for `tf-before`, and 74.84, 78.42, and 76.53 seconds for `tf-after`. Each pull used a newly created Podman storage root, so the Podman image cache did not carry across samples. The local registry and host file cache were warm, and the timings include local image storage and unpacking; they do not represent a cold registry or an internet pull.
 
@@ -163,10 +214,16 @@ The three cold-client pull samples were 103.95, 111.88, and 110.14 seconds for `
 - [x] Pin Ubuntu APT package selection to a dated archive snapshot.
 - [x] Run Trivy scans for both images and triage the HIGH/CRITICAL findings.
 - [x] Run the optimized image as UID 1001 with `video` and `render` group membership.
+- [x] Add Hadolint, dependency resolution, and Trivy CVE budget checks in GitHub Actions.
+- [x] Record image layer and package composition estimates and preserve the commit sequence for source ZIPs.
+- [x] Make `scripts/scan.sh` report missing images with build commands before running Trivy.
 - [x] Document the pinned build inputs and the limits of byte-for-byte reproducibility.
+- [ ] Record exact compressed registry transfer bytes after publishing to a configured image registry.
 
 Optional follow-up: pin Python package artifact hashes and compare independent clean builds if byte-for-byte identical images are required.
 
 ## Accomplishment report
 
 Today, I pinned the CUDA base images, Python package versions, model revision, and Ubuntu APT snapshot, then rebuilt both Transformers inference images. Both images ran on the RTX 3050 and returned the expected predictions; the optimized image was about 31% smaller and reached model-ready in a median of 2.71 seconds versus 55.50 seconds for the baseline. I refreshed the report with three-run startup and local-registry pull medians, noting that the pull benchmark used a warm local registry and host cache.
+
+On 2026-12-07, I added the naive-baseline caveat, a CI workflow with a six-finding Trivy budget, a clear image preflight in `scan.sh`, and a portable commit-history file. I also recorded Docker layer and package-size estimates; the exact registry transfer size still requires a published image reference.
