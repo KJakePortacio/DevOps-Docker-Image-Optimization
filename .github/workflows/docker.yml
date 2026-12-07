@@ -48,6 +48,8 @@ jobs:
 
       - name: Scan baseline image
         uses: aquasecurity/trivy-action@v0.36.0
+        env:
+          TMPDIR: ${{ runner.temp }}
         with:
           version: v0.69.3
           image-ref: tf-before
@@ -67,6 +69,8 @@ jobs:
 
       - name: Scan optimized image
         uses: aquasecurity/trivy-action@v0.36.0
+        env:
+          TMPDIR: ${{ runner.temp }}
         with:
           version: v0.69.3
           image-ref: tf-after
