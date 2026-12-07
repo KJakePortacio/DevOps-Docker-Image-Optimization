@@ -166,14 +166,23 @@ The `/opt/venv` layer contains all Python packages in one Docker layer. A direct
 
 These package-level measures are component estimates from different accounting sources and are not additive with Docker's image-level size. The script prints the commands and directory sizes again for any rebuilt image.
 
-The local image size and Docker history sum are separate Docker measurements. Trivy's checked-in metadata sums to 8,988,711,936 bytes (8.989 GB) of layer payload, a useful compressed-payload estimate. Docker history and local Trivy data are not registry measurements; exact layer bytes depend on the published manifest and shared layers. After publishing an image, query the platform-specific registry manifest:
+The local image size and Docker history sum are separate Docker measurements. Trivy's checked-in metadata sums to 8,988,711,936 bytes (8.989 GB) of layer payload, a useful compressed-payload estimate. Docker history and local Trivy data are not registry measurements; exact layer bytes depend on the published manifest and shared layers. Buildx adds provenance attestations by default, which can make the tag point to an OCI index with child manifests instead of a manifest with top-level `layers` ([Buildx documentation](https://docs.docker.com/build/metadata/attestations/)). For the local HTTP registry used above, select the Linux/amd64 child manifest, then sum its compressed layer blobs:
 
 ```sh
-skopeo inspect --raw docker://REGISTRY/REPOSITORY:TAG \
-  | jq '[.layers[].size] | add'
+for image in tf-before tf-after; do
+  ref="localhost:5000/$image:review"
+  raw="$(skopeo inspect --tls-verify=false --raw "docker://$ref")" || exit
+  digest="$(printf '%s\n' "$raw" | jq -r \
+    '[.manifests[]? | select(.platform.os == "linux" and .platform.architecture == "amd64") | .digest] | .[0] // empty')"
+  if [ -n "$digest" ]; then
+    raw="$(skopeo inspect --tls-verify=false --raw "docker://localhost:5000/$image@$digest")" || exit
+  fi
+  bytes="$(printf '%s\n' "$raw" | jq -er '[.layers[].size] | add')" || exit
+  printf '%s compressed layer bytes: %s\n' "$image" "$bytes"
+done
 ```
 
-This sums layer blobs for a single-platform manifest; a multi-platform tag needs the manifest for the target platform. A pull may transfer fewer bytes when the host or registry already has shared layers. The local registry used for the pull benchmark is not currently running, and no remote image tag is configured, so an exact registry transfer size is not yet recorded.
+This sums all layer blobs referenced by each selected image manifest. A pull may transfer fewer bytes when the host or registry already has shared layers. The published `review` tags in this example are local-registry tags; rerun the command after publishing to the registry whose transfer size you want to report.
 
 ## Previous prototype measurement
 
@@ -186,7 +195,7 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 - The optimized Dockerfile uses a [multi-stage build](https://docs.docker.com/build/building/multi-stage/) so the final image uses the CUDA runtime base rather than the larger development base.
 - Ubuntu 24.04's APT snapshot support is enabled with `UBUNTU_SNAPSHOT=20261201T000000Z`, so package selection for the Ubuntu repositories is tied to a dated archive state. See [Ubuntu's snapshot service guide](https://ubuntu.com/server/docs/how-to/software/snapshot-service/). Update this snapshot deliberately to receive newer security fixes; an old snapshot can retain packages with known vulnerabilities.
 - The build has pinned inputs for repeatable dependency selection: CUDA base image digests, Python package versions, model revision, and Ubuntu archive snapshot. `requirements.lock` does not verify Python package artifact hashes, so bit-for-bit identical rebuilds are not guaranteed. Keeping and verifying package hashes is optional additional hardening beyond this project's tested build workflow.
-- [`REVISION_HISTORY.md`](REVISION_HISTORY.md) preserves the available commit dates and subjects for source archives that do not contain `.git`.
+- Run `git log --oneline --decorate --graph` to inspect the project's actual commit history.
 
 ## Current status
 
