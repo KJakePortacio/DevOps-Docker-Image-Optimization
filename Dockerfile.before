@@ -13,7 +13,7 @@ WORKDIR /app
 COPY . .
 
 RUN python3 -m venv /opt/venv \
-    && /opt/venv/bin/pip install --no-cache-dir -r requirements.lock
+    && /opt/venv/bin/pip install --no-cache-dir --timeout 120 --retries 10 -r requirements.lock
 
 ENV PATH="/opt/venv/bin:$PATH"
 ENTRYPOINT ["python", "app.py"]

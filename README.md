@@ -70,7 +70,7 @@ The image-scan job defaults to a Linux x64 self-hosted runner labeled `docker-la
 
 ## Build
 
-Run these commands from this directory. The first build downloads Python packages and the model, so it needs internet access. Both Dockerfiles install the exact Python package versions listed in `requirements.lock`; `requirements.txt` remains the short list of direct project dependencies. Ubuntu APT installs use the pinned snapshot ID `20261208T000000Z` by default. To deliberately update the Ubuntu archive state, pass a newer `UBUNTU_SNAPSHOT` ID consistently to both builds.
+Run these commands from this directory. The first build downloads Python packages and the model, so it needs internet access. Both Dockerfiles install the exact Python package versions listed in `requirements.lock`; pip allows 120 seconds for an inactive connection and retries failed connections up to 10 times to accommodate the large CUDA wheels. `requirements.txt` remains the short list of direct project dependencies. Ubuntu APT installs use the pinned snapshot ID `20261208T000000Z` by default. To deliberately update the Ubuntu archive state, pass a newer `UBUNTU_SNAPSHOT` ID consistently to both builds.
 
 ```sh
 docker build --pull -f Dockerfile.before -t tf-before .
