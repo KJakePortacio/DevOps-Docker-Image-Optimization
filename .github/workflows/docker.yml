@@ -44,7 +44,15 @@ jobs:
       - uses: docker/setup-buildx-action@v3
 
       - name: Build baseline image
-        run: docker buildx build --pull --load -f Dockerfile.before -t tf-before .
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Dockerfile.before
+          tags: tf-before
+          pull: true
+          load: true
+          cache-from: type=gha,scope=tf-before
+          cache-to: type=gha,scope=tf-before,mode=max,ignore-error=true
 
       - name: Scan baseline image
         uses: aquasecurity/trivy-action@v0.36.0
@@ -54,7 +62,7 @@ jobs:
           version: v0.69.3
           image-ref: tf-before
           format: json
-          output: scans/tf-before-ci.json
+          output: ${{ runner.temp }}/tf-before-trivy.json
           scanners: vuln
           severity: HIGH,CRITICAL
           exit-code: "0"
@@ -65,7 +73,15 @@ jobs:
           docker buildx prune --all --force
 
       - name: Build optimized image
-        run: docker buildx build --pull --load -f Dockerfile.after -t tf-after .
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Dockerfile.after
+          tags: tf-after
+          pull: true
+          load: true
+          cache-from: type=gha,scope=tf-after
+          cache-to: type=gha,scope=tf-after,mode=max,ignore-error=true
 
       - name: Scan optimized image
         uses: aquasecurity/trivy-action@v0.36.0
@@ -75,19 +91,21 @@ jobs:
           version: v0.69.3
           image-ref: tf-after
           format: json
-          output: scans/tf-after-ci.json
+          output: ${{ runner.temp }}/tf-after-trivy.json
           scanners: vuln
           severity: HIGH,CRITICAL
           exit-code: "0"
 
       - name: Enforce optimized-image finding budget
-        run: python3 scripts/check-cve-budget.py scans/tf-before-ci.json scans/tf-after-ci.json --max-after 6
+        run: python3 scripts/check-cve-budget.py "${{ runner.temp }}/tf-before-trivy.json" "${{ runner.temp }}/tf-after-trivy.json" --max-after 0
 
       - name: Upload Trivy reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: trivy-reports-${{ github.run_id }}
-          path: scans/*-ci.json
+          path: |
+            ${{ runner.temp }}/tf-before-trivy.json
+            ${{ runner.temp }}/tf-after-trivy.json
           if-no-files-found: ignore
           retention-days: 30

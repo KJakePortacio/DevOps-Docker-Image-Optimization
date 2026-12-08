@@ -2,7 +2,7 @@
 
 **Author:** Khristian Jake Portacio
 
-**Date:** 2026-12-07
+**Date:** 2026-12-08
 
 This project compares two ways to package a small Hugging Face Transformers sentiment model for NVIDIA GPU inference.
 
@@ -49,26 +49,28 @@ If the GPU is not visible, pass the host's render group with `--group-add "$(get
 
 ## CVE scans and triage
 
-The included Trivy `0.69.3` reports were generated on Dec 3, 2026, against the images built with Ubuntu snapshot `20261201T000000Z`. `scripts/scan.sh` checks that both images exist before writing text reports and JSON copies; when an image is missing, it prints that image's build command and exits before scanning. The raw reports and per-CVE reachability notes are in [`scans/`](scans/) and [`scans/TRIAGE.md`](scans/TRIAGE.md).
+The checked-in Trivy `0.69.3` reports are the round-3 scans, generated on Dec 8, 2026, against images built with Ubuntu snapshot `20261208T000000Z`. The prior round-2 reports and triage are preserved in [`scans/round2/`](scans/round2/). Local runs of `scripts/scan.sh` refresh the top-level reports in `scans/` after both image scans succeed. CI does not replace or commit those files: each run writes reports with the same filenames (`tf-before-trivy.json` and `tf-after-trivy.json`) under the runner's temporary directory and uploads them as a run-specific artifact retained for 30 days. Thus the committed local scan and round-2 history are kept, while CI reports are retained separately by run. The local script checks that both images exist and prints build commands if either is missing; it uses a 20-minute Trivy timeout by default (`TRIVY_TIMEOUT` can override it). The current scan summary and triage are in [`scans/TRIAGE.md`](scans/TRIAGE.md).
 
-| Image | HIGH | CRITICAL | Findings by image component |
-| --- | ---: | ---: | --- |
-| `tf-before` | 1,837 | 116 | 1,927 Ubuntu OS findings and 26 Go binary findings |
-| `tf-after` | 6 | 0 | 6 Ubuntu OS findings; no Python package or Go binary findings |
+| Image | HIGH | CRITICAL | Total | Findings by image component |
+| --- | ---: | ---: | ---: | --- |
+| `tf-before` | 1,882 | 120 | 2,002 | 1,976 Ubuntu OS findings and 26 Go binary findings |
+| `tf-after` | 0 | 0 | 0 | No HIGH/CRITICAL findings |
 
-The multi-stage build removes the `linux-libc-dev` findings and the Nsight Compute Go binary findings. The six findings left in `tf-after` affect `apt`, `libapt-pkg6.0t64`, `libssl3t64`, and `openssl`; they are three CVEs in the Ubuntu base packages. The triage table records each severity and reported fixed version. It assesses reachability from the app code and offline configuration; it is a static review, not runtime tracing.
+The round-2 scans reported 2,008 findings in `tf-before` and six in `tf-after`. In this round, the APT and OpenSSL packages were updated in both images; the `tf-after` image has no HIGH/CRITICAL findings, and the six package findings from round 2 no longer appear. The remaining `tf-before` findings are in `linux-libc-dev` and a Go standard library bundled with Nsight Compute in the CUDA development image. Triage is a static review of the app and image configuration, not runtime tracing.
 
-The current snapshot retains packages with published fixes. See the recommended snapshot update in [`scans/TRIAGE.md`](scans/TRIAGE.md), then rebuild and rescan if you want the final image to pick those fixes up. Scanner findings can change as the Trivy vulnerability database is updated, so record the scan date and tool version with each refresh.
+The Dockerfiles use `UBUNTU_SNAPSHOT=20261208T000000Z` and explicitly install or upgrade `apt`, `libapt-pkg6.0t64`, `libssl3t64`, and `openssl` from that snapshot. The rebuilt `tf-after` image reports package versions `2.8.4ubuntu0.1` for APT and `3.0.13-0ubuntu3.18` for OpenSSL; the round-3 scan found no HIGH/CRITICAL package vulnerabilities in it. Scanner results can change as the Trivy vulnerability database is updated, so record the scan date and tool version with each refresh.
 
 ## Continuous integration
 
-`.github/workflows/docker.yml` runs Hadolint on both Dockerfiles, resolves every pin in `requirements.lock`, builds both images, and scans them with Trivy `0.69.3`. The workflow fails if `tf-after` exceeds six HIGH/CRITICAL package findings, matching the checked-in 2,008-to-6 comparison. The gate counts package-vulnerability rows, so the six rows in `tf-after` represent three unique CVEs appearing in two packages each.
+`.github/workflows/docker.yml` runs Hadolint on both Dockerfiles, resolves every pin in `requirements.lock`, builds both images, and scans them with Trivy `0.69.3`. The workflow fails if `tf-after` has any HIGH/CRITICAL package findings; the budget is zero, matching the current scan. The gate counts package-vulnerability rows and prints vulnerability IDs present in `tf-after` but absent from `tf-before`.
+
+Cache policy: enable Buildx's GitHub Actions cache backend with separate `tf-before` and `tf-after` scopes and `mode=max` to cache intermediate stages. Cache export failures are non-fatal, so the cache is an optimization and builds still work cold; GitHub storage quotas and eviction can also produce a cold build. Same-repository pull requests can read base/default-branch caches, but their writes are scoped to the PR merge ref and cannot overwrite the default-branch cache. Fork pull requests skip image builds, as described below. See [Docker's GHA cache backend documentation](https://docs.docker.com/build/cache/backends/gha/) and [GitHub's cache access restrictions](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache).
 
 The image-scan job defaults to a Linux x64 self-hosted runner labeled `docker-large`, with Docker/buildx, network access, and at least 50 GB of free disk space. A standard GitHub-hosted Ubuntu runner has 14 GB storage, which is too small for this build. The workflow skips image builds for fork pull requests; lint and dependency resolution still run on GitHub-hosted runners. For a Team or Enterprise organization that has a larger runner, set the repository variable `IMAGE_SCAN_RUNNER` to the JSON array `["ubuntu-24.04-8core"]`. See [GitHub's larger-runner reference](https://docs.github.com/en/actions/reference/runners/larger-runners) and [runner selection documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job).
 
 ## Build
 
-Run these commands from this directory. The first build downloads Python packages and the model, so it needs internet access. Both Dockerfiles install the exact Python package versions listed in `requirements.lock`; `requirements.txt` remains the short list of direct project dependencies. Ubuntu APT installs use the pinned snapshot ID `20261201T000000Z` by default. To deliberately update the Ubuntu archive state, pass a newer `UBUNTU_SNAPSHOT` ID consistently to both builds.
+Run these commands from this directory. The first build downloads Python packages and the model, so it needs internet access. Both Dockerfiles install the exact Python package versions listed in `requirements.lock`; `requirements.txt` remains the short list of direct project dependencies. Ubuntu APT installs use the pinned snapshot ID `20261208T000000Z` by default. To deliberately update the Ubuntu archive state, pass a newer `UBUNTU_SNAPSHOT` ID consistently to both builds.
 
 ```sh
 docker build --pull -f Dockerfile.before -t tf-before .
@@ -202,13 +204,13 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 - CUDA base images are pinned to multi-platform manifest-index digests, direct and transitive Python package versions are recorded in `requirements.lock`, and the model is pinned to Hub revision `714eb0fa89d2f80546fda750413ed43d93601a13`. The readable CUDA tags remain in the `FROM` lines, followed by `@sha256:...` to select the immutable image index.
 - Docker's build cache reuses layers when their instructions and inputs have not changed; copying requirements before app code in the optimized Dockerfile allows app-only edits to reuse dependency installation. See [Docker build cache optimization](https://docs.docker.com/build/cache/optimize/).
 - The optimized Dockerfile uses a [multi-stage build](https://docs.docker.com/build/building/multi-stage/) so the final image uses the CUDA runtime base rather than the larger development base.
-- Ubuntu 24.04's APT snapshot support is enabled with `UBUNTU_SNAPSHOT=20261201T000000Z`, so package selection for the Ubuntu repositories is tied to a dated archive state. See [Ubuntu's snapshot service guide](https://ubuntu.com/server/docs/how-to/software/snapshot-service/). Update this snapshot deliberately to receive newer security fixes; an old snapshot can retain packages with known vulnerabilities.
+- Ubuntu 24.04's APT snapshot support is enabled with `UBUNTU_SNAPSHOT=20261208T000000Z`, so package selection for the Ubuntu repositories is tied to a dated archive state. The Dockerfiles explicitly install or upgrade the APT and OpenSSL packages called out by the round-2 triage. See [Ubuntu's snapshot service guide](https://ubuntu.com/server/docs/how-to/software/snapshot-service/). The current Trivy reports are from rebuilt images using this snapshot; round-2 reports are archived separately.
 - The build has pinned inputs for repeatable dependency selection: CUDA base image digests, Python package versions, model revision, and Ubuntu archive snapshot. `requirements.lock` does not verify Python package artifact hashes, so bit-for-bit identical rebuilds are not guaranteed. Keeping and verifying package hashes is optional additional hardening beyond this project's tested build workflow.
 - Run `git log --oneline --decorate --graph` to inspect the project's actual commit history.
 
-## Current status
+## Recorded performance baseline (2026-12-07)
 
-After pinning the Ubuntu APT snapshot, both images were rebuilt and run successfully on the Fedora host with GPU access. They selected CUDA and returned the expected sentiment predictions. Three fresh-container runs were used for the updated model-ready and total-container medians, and three pulls into separate fresh Podman stores were used for the updated cold-client pull medians below. Docker's local image size is distinct from the compressed layer payload measured from the published manifests above.
+The recorded performance measurements came from images built and run successfully on the Fedora host with GPU access using the earlier `20261201T000000Z` snapshot. They selected CUDA and returned the expected sentiment predictions. Three fresh-container runs were used for the model-ready and total-container medians, and three pulls into separate fresh Podman stores were used for the cold-client pull medians below. These performance measurements remain historical; the images have since been rebuilt with `20261208T000000Z` and rescanned, but the performance measurements have not been repeated. Docker's local image size is distinct from the compressed layer payload measured from the published manifests above.
 
 | Image | Local image size | Median app startup (`MODEL_READY`) | Median total container time (`/usr/bin/time`) | Median cold-client pull from local registry |
 | --- | ---: | ---: | ---: | ---: |
@@ -242,6 +244,8 @@ Optional follow-up: pin Python package artifact hashes and compare independent c
 
 ## Accomplishment report
 
-Today, I pinned the CUDA base images, Python package versions, model revision, and Ubuntu APT snapshot, then rebuilt both Transformers inference images. Both images ran on the RTX 3050 and returned the expected predictions; the optimized image was about 31% smaller and reached model-ready in a median of 2.71 seconds versus 55.50 seconds for the baseline. I refreshed the report with three-run startup and local-registry pull medians, noting that the pull benchmark used a warm local registry and host cache.
+On 2026-12-07, I pinned the CUDA base images, Python package versions, model revision, and Ubuntu APT snapshot, then rebuilt both Transformers inference images. Both images ran on the RTX 3050 and returned the expected predictions; the optimized image was about 31% smaller and reached model-ready in a median of 2.71 seconds versus 55.50 seconds for the baseline. I refreshed the report with three-run startup and local-registry pull medians, noting that the pull benchmark used a warm local registry and host cache.
 
-On 2026-12-07, I added the naive-baseline caveat, a CI workflow with a six-finding Trivy budget, and a clear image preflight in `scan.sh`. I restored the full GitHub commit history on `main` and removed the manual revision-history file. I also recorded Docker layer/package estimates and measured compressed Linux/amd64 layer payloads from the published local-registry manifests.
+On 2026-12-07, I added the naive-baseline caveat, a CI workflow with a Trivy finding budget, and a clear image preflight in `scan.sh`. I restored the full GitHub commit history on `main` and removed the manual revision-history file. I also recorded Docker layer/package estimates and measured compressed Linux/amd64 layer payloads from the published local-registry manifests.
+
+On 2026-12-08, I moved both Dockerfiles to the `20261208T000000Z` Ubuntu snapshot and explicitly upgraded the APT and OpenSSL packages identified in the round-2 triage. Fresh round-3 scans reported 2,002 HIGH/CRITICAL findings in `tf-before` and none in `tf-after`; round-2 reports remain in `scans/round2/`. CI uses separate Buildx GitHub Actions caches for each image and retains run-specific Trivy reports as artifacts.

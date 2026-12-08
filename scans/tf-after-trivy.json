@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.69.3"
   },
-  "ReportID": "01a250c1-1fba-7ed7-ba47-af7de69d1587",
-  "CreatedAt": "2026-12-07T21:46:03.578975645+08:00",
-  "ArtifactID": "sha256:7dcaf03cd6025180295379e40a617586b84b8318e1ac46615e93d7e84cc1312c",
-  "ArtifactName": "localhost:5000/tf-after:review",
+  "ReportID": "01a255b3-5878-7527-8f9c-5eace57b1beb",
+  "CreatedAt": "2026-12-08T20:49:06.680339405+08:00",
+  "ArtifactID": "sha256:126e15f1647e16f71a29d94264469272e8a8ab0d0175999b2a12cc0e7c037f76",
+  "ArtifactName": "tf-after",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 8988722688,
+    "Size": 9000364032,
     "OS": {
       "Family": "ubuntu",
       "Name": "24.04"
     },
-    "ImageID": "sha256:25589bdd0abfad03c44aa1bd169fcd230c760cf04eec68709160e745e7b5df88",
+    "ImageID": "sha256:6df1958b1c5fe4669b84b40aaad41ca5e6f1222a898d8c25068161c9f9fba186",
     "DiffIDs": [
       "sha256:efafae78d70c98626c521c246827389128e7d7ea442db31bc433934647f0c791",
       "sha256:4410fdc70df989811b6652f126f81ac63c1c327567c23496f875fd4760695730",
@@ -27,327 +27,327 @@
       "sha256:42c90c62f6f67d9de777d4ed0a1f0d10d634f06d9ad51670ea1cd59918cbbb50",
       "sha256:83a75c4d1d17853a19f2451b8c0b0c8b82c04091031fe450b2464e255b322b0d",
       "sha256:ddea2838a123bbbd0b098621715d79134c70a42a00c880c60ac851828fe640b3",
-      "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db",
-      "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60",
-      "sha256:b4844b4e6afd9584809a6b131961f3b0e8e3a05f3633c8b82617dfa0ce3a9b80",
-      "sha256:6da7b970e74dbcfbe68970d5b4b0eac6c3e12922ff729cfb3394db2276ebf774",
-      "sha256:a73f331f576ce644ec47135ee962acca7d868e12e08241ae3e89d2d7f58625e4",
-      "sha256:6bb18387fb6cc74c9bf4dfb50f0da42dd59e5966be0dd888a0ed25250c525dd0"
+      "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde",
+      "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449",
+      "sha256:f5dbd86e19a2903df54fdfcfc8451af18e6288dfcd92703dbf595aa6eca276b1",
+      "sha256:4acc1d0a36c3a4c0cae7352766b6c21f3497b70edca6fcfbc3eaf023da3b5208",
+      "sha256:f64e0268f22ecbc417c30bb5efbc2e53f0cf85f63e9823af08bdfba60fbd99ad",
+      "sha256:021ce720e823446edef5b19c8055050fc5a081fbe869e3cec78cd3849e7041d7"
     ],
     "RepoTags": [
-      "localhost:5000/tf-after:review"
+      "tf-after:latest"
     ],
     "RepoDigests": [
-      "localhost:5000/tf-after@sha256:7ea690ff2143e0205256e1f9938f9be3ee1902108c7f3ff12e69b60e88fc0ae5"
+      "tf-after@sha256:6df1958b1c5fe4669b84b40aaad41ca5e6f1222a898d8c25068161c9f9fba186"
     ],
-    "Reference": "localhost:5000/tf-after:review",
+    "Reference": "tf-after:latest",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-07T20:24:50.568469683+08:00",
+      "created": "2026-12-08T20:02:28.573446073+08:00",
       "history": [
         {
-          "created": "2026-02-10T16:49:54.555271506Z",
+          "created": "2026-02-10T16:49:54Z",
           "created_by": "/bin/sh -c #(nop)  ARG RELEASE",
           "empty_layer": true
         },
         {
-          "created": "2026-02-10T16:49:54.597347Z",
+          "created": "2026-02-10T16:49:54Z",
           "created_by": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH",
           "empty_layer": true
         },
         {
-          "created": "2026-02-10T16:49:54.629922453Z",
+          "created": "2026-02-10T16:49:54Z",
           "created_by": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.ref.name=ubuntu",
           "empty_layer": true
         },
         {
-          "created": "2026-02-10T16:49:54.658571922Z",
+          "created": "2026-02-10T16:49:54Z",
           "created_by": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04",
           "empty_layer": true
         },
         {
-          "created": "2026-02-10T16:49:56.804776604Z",
+          "created": "2026-02-10T16:49:56Z",
           "created_by": "/bin/sh -c #(nop) ADD file:1ae27d2ef4369361104b699712f3897141e394785df5d193d67b44626f57eb87 in / "
         },
         {
-          "created": "2026-02-10T16:49:57.226767398Z",
+          "created": "2026-02-10T16:49:57Z",
           "created_by": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:21:26.972108375Z",
+          "created": "2026-03-09T22:21:26Z",
           "created_by": "ENV NVARCH=x86_64",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:21:26.972108375Z",
+          "created": "2026-03-09T22:21:26Z",
           "created_by": "ENV NVIDIA_REQUIRE_CUDA=cuda\u003e=13.2 brand=unknown,driver\u003e=535,driver\u003c536 brand=grid,driver\u003e=535,driver\u003c536 brand=tesla,driver\u003e=535,driver\u003c536 brand=nvidia,driver\u003e=535,driver\u003c536 brand=quadro,driver\u003e=535,driver\u003c536 brand=quadrortx,driver\u003e=535,driver\u003c536 brand=nvidiartx,driver\u003e=535,driver\u003c536 brand=vapps,driver\u003e=535,driver\u003c536 brand=vpc,driver\u003e=535,driver\u003c536 brand=vcs,driver\u003e=535,driver\u003c536 brand=vws,driver\u003e=535,driver\u003c536 brand=cloudgaming,driver\u003e=535,driver\u003c536 brand=unknown,driver\u003e=570,driver\u003c571 brand=grid,driver\u003e=570,driver\u003c571 brand=tesla,driver\u003e=570,driver\u003c571 brand=nvidia,driver\u003e=570,driver\u003c571 brand=quadro,driver\u003e=570,driver\u003c571 brand=quadrortx,driver\u003e=570,driver\u003c571 brand=nvidiartx,driver\u003e=570,driver\u003c571 brand=vapps,driver\u003e=570,driver\u003c571 brand=vpc,driver\u003e=570,driver\u003c571 brand=vcs,driver\u003e=570,driver\u003c571 brand=vws,driver\u003e=570,driver\u003c571 brand=cloudgaming,driver\u003e=570,driver\u003c571 brand=unknown,driver\u003e=580,driver\u003c581 brand=grid,driver\u003e=580,driver\u003c581 brand=tesla,driver\u003e=580,driver\u003c581 brand=nvidia,driver\u003e=580,driver\u003c581 brand=quadro,driver\u003e=580,driver\u003c581 brand=quadrortx,driver\u003e=580,driver\u003c581 brand=nvidiartx,driver\u003e=580,driver\u003c581 brand=vapps,driver\u003e=580,driver\u003c581 brand=vpc,driver\u003e=580,driver\u003c581 brand=vcs,driver\u003e=580,driver\u003c581 brand=vws,driver\u003e=580,driver\u003c581 brand=cloudgaming,driver\u003e=580,driver\u003c581 brand=unknown,driver\u003e=590,driver\u003c591 brand=grid,driver\u003e=590,driver\u003c591 brand=tesla,driver\u003e=590,driver\u003c591 brand=nvidia,driver\u003e=590,driver\u003c591 brand=quadro,driver\u003e=590,driver\u003c591 brand=quadrortx,driver\u003e=590,driver\u003c591 brand=nvidiartx,driver\u003e=590,driver\u003c591 brand=vapps,driver\u003e=590,driver\u003c591 brand=vpc,driver\u003e=590,driver\u003c591 brand=vcs,driver\u003e=590,driver\u003c591 brand=vws,driver\u003e=590,driver\u003c591 brand=cloudgaming,driver\u003e=590,driver\u003c591",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:21:26.972108375Z",
+          "created": "2026-03-09T22:21:26Z",
           "created_by": "ENV NV_CUDA_CUDART_VERSION=13.2.51-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:21:26.972108375Z",
+          "created": "2026-03-09T22:21:26Z",
           "created_by": "ARG TARGETARCH",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:21:26.972108375Z",
+          "created": "2026-03-09T22:21:26Z",
           "created_by": "LABEL maintainer=NVIDIA CORPORATION \u003ccudatools@nvidia.com\u003e",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:21:26.972108375Z",
+          "created": "2026-03-09T22:21:26Z",
           "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-get update \u0026\u0026 apt-get install -y --no-install-recommends     gnupg2 curl ca-certificates \u0026\u0026     curl -fsSLO https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/${NVARCH}/cuda-keyring_1.1-1_all.deb \u0026\u0026 dpkg -i cuda-keyring_1.1-1_all.deb \u0026\u0026     apt-get purge --autoremove -y curl     \u0026\u0026 rm -rf /var/lib/apt/lists/* # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-03-09T22:21:26.972108375Z",
+          "created": "2026-03-09T22:21:26Z",
           "created_by": "ENV CUDA_VERSION=13.2.0",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:21:49.763240046Z",
+          "created": "2026-03-09T22:21:49Z",
           "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-get update \u0026\u0026 apt-get install -y --no-install-recommends     cuda-cudart-13-2=${NV_CUDA_CUDART_VERSION}     cuda-compat-13-2     \u0026\u0026 rm -rf /var/lib/apt/lists/* # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-03-09T22:21:57.403981004Z",
+          "created": "2026-03-09T22:21:57Z",
           "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-get update \u0026\u0026     if apt-cache policy cuda-compat-orin-13-2 2\u003e/dev/null | grep -q \"Candidate:\"; then         apt-get install -y --no-install-recommends cuda-compat-orin-13-2;     fi \u0026\u0026     rm -rf /var/lib/apt/lists/* # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-03-09T22:21:57.610069767Z",
+          "created": "2026-03-09T22:21:57Z",
           "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c echo \"/usr/local/cuda/lib64\" \u003e\u003e /etc/ld.so.conf.d/nvidia.conf # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-03-09T22:21:57.610069767Z",
+          "created": "2026-03-09T22:21:57Z",
           "created_by": "ENV PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:21:57.610069767Z",
+          "created": "2026-03-09T22:21:57Z",
           "created_by": "ENV LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:21:57.621192462Z",
+          "created": "2026-03-09T22:21:57Z",
           "created_by": "COPY NGC-DL-CONTAINER-LICENSE / # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-03-09T22:21:57.621192462Z",
+          "created": "2026-03-09T22:21:57Z",
           "created_by": "ENV NVIDIA_VISIBLE_DEVICES=all",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:21:57.621192462Z",
+          "created": "2026-03-09T22:21:57Z",
           "created_by": "ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ENV NV_CUDA_LIB_VERSION=13.2.0-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ENV NV_NVTX_VERSION=13.2.20-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ENV NV_LIBNPP_VERSION=13.1.0.44-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ENV NV_LIBNPP_PACKAGE=libnpp-13-2=13.1.0.44-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ENV NV_LIBCUSPARSE_VERSION=12.7.9.17-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ENV NV_LIBCUBLAS_PACKAGE_NAME=libcublas-13-2",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ENV NV_LIBCUBLAS_VERSION=13.3.0.5-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ENV NV_LIBCUBLAS_PACKAGE=libcublas-13-2=13.3.0.5-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ARG TARGETARCH",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "LABEL maintainer=NVIDIA CORPORATION \u003ccudatools@nvidia.com\u003e",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.485239067Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-get update \u0026\u0026 apt-get install -y --no-install-recommends     cuda-libraries-13-2=${NV_CUDA_LIB_VERSION}     ${NV_LIBNPP_PACKAGE}     cuda-nvtx-13-2=${NV_NVTX_VERSION}     libcusparse-13-2=${NV_LIBCUSPARSE_VERSION}     ${NV_LIBCUBLAS_PACKAGE}     \u0026\u0026 rm -rf /var/lib/apt/lists/* # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-03-09T22:40:38.737982615Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-mark hold ${NV_LIBCUBLAS_PACKAGE_NAME} # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-03-09T22:40:38.749155225Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "COPY entrypoint.d/ /opt/nvidia/entrypoint.d/ # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-03-09T22:40:38.757683631Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "COPY nvidia_entrypoint.sh /opt/nvidia/ # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-03-09T22:40:38.757683631Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ENV NVIDIA_PRODUCT_NAME=CUDA",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T22:40:38.757683631Z",
+          "created": "2026-03-09T22:40:38Z",
           "created_by": "ENTRYPOINT [\"/opt/nvidia/nvidia_entrypoint.sh\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T23:24:38.331849648Z",
+          "created": "2026-03-09T23:24:38Z",
           "created_by": "ENV NV_CUDNN_VERSION=9.20.0.48-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T23:24:38.331849648Z",
+          "created": "2026-03-09T23:24:38Z",
           "created_by": "ENV NV_CUDNN_PACKAGE_NAME=libcudnn9-cuda-13",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T23:24:38.331849648Z",
+          "created": "2026-03-09T23:24:38Z",
           "created_by": "ENV NV_CUDNN_PACKAGE=libcudnn9-cuda-13=9.20.0.48-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T23:24:38.331849648Z",
+          "created": "2026-03-09T23:24:38Z",
           "created_by": "ARG TARGETARCH",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T23:24:38.331849648Z",
+          "created": "2026-03-09T23:24:38Z",
           "created_by": "LABEL maintainer=NVIDIA CORPORATION \u003ccudatools@nvidia.com\u003e",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T23:24:38.331849648Z",
+          "created": "2026-03-09T23:24:38Z",
           "created_by": "LABEL com.nvidia.cudnn.version=9.20.0.48-1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-03-09T23:24:38.331849648Z",
+          "created": "2026-03-09T23:24:38Z",
           "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-get update \u0026\u0026 apt-get install -y --no-install-recommends     ${NV_CUDNN_PACKAGE}     \u0026\u0026 apt-mark hold ${NV_CUDNN_PACKAGE_NAME}     \u0026\u0026 rm -rf /var/lib/apt/lists/* # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T20:05:05.341062142+08:00",
-          "created_by": "ARG UBUNTU_SNAPSHOT=20261201T000000Z",
+          "created": "2026-12-08T11:14:15Z",
+          "created_by": "ARG UBUNTU_SNAPSHOT=20261208T000000Z",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-07T20:05:05.341062142+08:00",
+          "created": "2026-12-08T11:14:15Z",
           "created_by": "ENV DEBIAN_FRONTEND=noninteractive",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-07T20:05:05.341062142+08:00",
-          "created_by": "RUN |1 UBUNTU_SNAPSHOT=20261201T000000Z /bin/sh -c printf 'APT::Snapshot \"%s\";\\n' \"$UBUNTU_SNAPSHOT\" \u003e /etc/apt/apt.conf.d/50snapshot     \u0026\u0026 apt-get update     \u0026\u0026 apt-get install -y --no-install-recommends python3 libgomp1     \u0026\u0026 rm -rf /var/lib/apt/lists/* # buildkit",
+          "created": "2026-12-08T11:14:15Z",
+          "created_by": "RUN |1 UBUNTU_SNAPSHOT=20261208T000000Z /bin/sh -c printf 'APT::Snapshot \"%s\";\\n' \"$UBUNTU_SNAPSHOT\" \u003e /etc/apt/apt.conf.d/50snapshot     \u0026\u0026 apt-get update     \u0026\u0026 apt-get install -y --no-install-recommends apt libapt-pkg6.0t64 libssl3t64 openssl python3 libgomp1     \u0026\u0026 rm -rf /var/lib/apt/lists/* # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T20:24:49.991995475+08:00",
+          "created": "2026-12-08T12:02:28Z",
           "created_by": "COPY /opt/venv /opt/venv # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T20:24:50.21282648+08:00",
+          "created": "2026-12-08T12:02:28Z",
           "created_by": "COPY /opt/huggingface /opt/huggingface # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T20:24:50.21282648+08:00",
+          "created": "2026-12-08T12:02:28Z",
           "created_by": "ENV PATH=/opt/venv/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HF_HOME=/opt/huggingface HF_HUB_OFFLINE=1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-07T20:24:50.262711925+08:00",
+          "created": "2026-12-08T12:02:28Z",
           "created_by": "WORKDIR /app",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T20:24:50.316205915+08:00",
+          "created": "2026-12-08T12:02:28Z",
           "created_by": "COPY app.py . # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T20:24:50.568469683+08:00",
-          "created_by": "RUN |1 UBUNTU_SNAPSHOT=20261201T000000Z /bin/sh -c groupadd --gid 1001 inference     \u0026\u0026 useradd --uid 1001 --gid 1001 --no-log-init --create-home --shell /usr/sbin/nologin inference     \u0026\u0026 (getent group render \u003e/dev/null || groupadd --system render)     \u0026\u0026 usermod -aG video,render inference # buildkit",
+          "created": "2026-12-08T12:02:28Z",
+          "created_by": "RUN |1 UBUNTU_SNAPSHOT=20261208T000000Z /bin/sh -c groupadd --gid 1001 inference     \u0026\u0026 useradd --uid 1001 --gid 1001 --no-log-init --create-home --shell /usr/sbin/nologin inference     \u0026\u0026 (getent group render \u003e/dev/null || groupadd --system render)     \u0026\u0026 usermod -aG video,render inference # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T20:24:50.568469683+08:00",
+          "created": "2026-12-08T12:02:28Z",
           "created_by": "USER inference",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-07T20:24:50.568469683+08:00",
+          "created": "2026-12-08T12:02:28Z",
           "created_by": "ENTRYPOINT [\"python\" \"app.py\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -368,12 +368,12 @@
           "sha256:42c90c62f6f67d9de777d4ed0a1f0d10d634f06d9ad51670ea1cd59918cbbb50",
           "sha256:83a75c4d1d17853a19f2451b8c0b0c8b82c04091031fe450b2464e255b322b0d",
           "sha256:ddea2838a123bbbd0b098621715d79134c70a42a00c880c60ac851828fe640b3",
-          "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db",
-          "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60",
-          "sha256:b4844b4e6afd9584809a6b131961f3b0e8e3a05f3633c8b82617dfa0ce3a9b80",
-          "sha256:6da7b970e74dbcfbe68970d5b4b0eac6c3e12922ff729cfb3394db2276ebf774",
-          "sha256:a73f331f576ce644ec47135ee962acca7d868e12e08241ae3e89d2d7f58625e4",
-          "sha256:6bb18387fb6cc74c9bf4dfb50f0da42dd59e5966be0dd888a0ed25250c525dd0"
+          "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde",
+          "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449",
+          "sha256:f5dbd86e19a2903df54fdfcfc8451af18e6288dfcd92703dbf595aa6eca276b1",
+          "sha256:4acc1d0a36c3a4c0cae7352766b6c21f3497b70edca6fcfbc3eaf023da3b5208",
+          "sha256:f64e0268f22ecbc417c30bb5efbc2e53f0cf85f63e9823af08bdfba60fbd99ad",
+          "sha256:021ce720e823446edef5b19c8055050fc5a081fbe869e3cec78cd3849e7041d7"
         ]
       },
       "config": {
@@ -473,40 +473,40 @@
         "DiffID": "sha256:ddea2838a123bbbd0b098621715d79134c70a42a00c880c60ac851828fe640b3"
       },
       {
-        "Size": 42243072,
-        "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-        "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+        "Size": 53889536,
+        "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+        "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
       },
       {
         "Size": 5868288512,
-        "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-        "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+        "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+        "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
       },
       {
-        "Size": 268149760,
-        "Digest": "sha256:4bdb4d12d1d80c6f150a0702aa48d5998b1e1c1623ff61ce565fcf741bb66ad8",
-        "DiffID": "sha256:b4844b4e6afd9584809a6b131961f3b0e8e3a05f3633c8b82617dfa0ce3a9b80"
+        "Size": 268144640,
+        "Digest": "sha256:f20754906734049433e3d9843ae5a9ca22a9dff78c28328956dab2237759c81c",
+        "DiffID": "sha256:f5dbd86e19a2903df54fdfcfc8451af18e6288dfcd92703dbf595aa6eca276b1"
       },
       {
         "Size": 1536,
-        "Digest": "sha256:e1a4cfd32eb254529cdf9818a206e283e5f96ba03e8cc3542a1643403b69232d",
-        "DiffID": "sha256:6da7b970e74dbcfbe68970d5b4b0eac6c3e12922ff729cfb3394db2276ebf774"
+        "Digest": "sha256:78e40d67b8b1f31b2ef8ff924391b80f252fb2bb5002cc1a11d94b05503e6fa3",
+        "DiffID": "sha256:4acc1d0a36c3a4c0cae7352766b6c21f3497b70edca6fcfbc3eaf023da3b5208"
       },
       {
         "Size": 4096,
-        "Digest": "sha256:efb7c83a41febc8967de12e801cc961df70aa8232f338dcb4d77823d783de62a",
-        "DiffID": "sha256:a73f331f576ce644ec47135ee962acca7d868e12e08241ae3e89d2d7f58625e4"
+        "Digest": "sha256:32dc6255d84f765ea3fcd553f7a3b5e5dbeff9c9a96ba2050ba3336d2f9eebf6",
+        "DiffID": "sha256:f64e0268f22ecbc417c30bb5efbc2e53f0cf85f63e9823af08bdfba60fbd99ad"
       },
       {
         "Size": 24576,
-        "Digest": "sha256:c3477d4466398589f3ac6d6d94edfd99f56bc9a7f5d304e2efd936ebd83e3de9",
-        "DiffID": "sha256:6bb18387fb6cc74c9bf4dfb50f0da42dd59e5966be0dd888a0ed25250c525dd0"
+        "Digest": "sha256:689daf4b16fb5dbeb02fd55a5a36e8051fa4201cfc8632910511072b623a186e",
+        "DiffID": "sha256:021ce720e823446edef5b19c8055050fc5a081fbe869e3cec78cd3849e7041d7"
       }
     ]
   },
   "Results": [
     {
-      "Target": "localhost:5000/tf-after:review (ubuntu 24.04)",
+      "Target": "tf-after (ubuntu 24.04)",
       "Class": "os-pkgs",
       "Type": "ubuntu",
       "Packages": [
@@ -576,23 +576,23 @@
           "AnalyzedBy": "dpkg"
         },
         {
-          "ID": "apt@2.8.3",
+          "ID": "apt@2.8.4ubuntu0.1",
           "Name": "apt",
           "Identifier": {
-            "PURL": "pkg:deb/ubuntu/apt@2.8.3?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "c00ad48eba4b6e1"
+            "PURL": "pkg:deb/ubuntu/apt@2.8.4ubuntu0.1?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "fa99d1f52be58d60"
           },
-          "Version": "2.8.3",
+          "Version": "2.8.4ubuntu0.1",
           "Arch": "amd64",
           "SrcName": "apt",
-          "SrcVersion": "2.8.3",
+          "SrcVersion": "2.8.4ubuntu0.1",
           "Licenses": [
             "GPL-2.0-or-later",
             "GPL-2.0-only",
             "BSD-3-Clause",
             "MIT"
           ],
-          "Maintainer": "Ubuntu Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
+          "Maintainer": "APT Development Team \u003cdeity@lists.debian.org\u003e",
           "Repository": {
             "Class": "official"
           },
@@ -600,7 +600,7 @@
             "adduser@3.137ubuntu1",
             "base-passwd@3.6.3build1",
             "gpgv@2.4.4-2ubuntu17.4",
-            "libapt-pkg6.0t64@2.8.3",
+            "libapt-pkg6.0t64@2.8.4ubuntu0.1",
             "libc6@2.39-0ubuntu8.7",
             "libgcc-s1@14.2.0-4ubuntu2~24.04.1",
             "libgnutls30t64@3.8.3-1.1ubuntu3.4",
@@ -610,8 +610,8 @@
             "ubuntu-keyring@2023.11.28.1"
           ],
           "Layer": {
-            "Digest": "sha256:01d7766a2e4a62b74e0bebf2cd12c47e675e9221174f6570854203e84ffe68b0",
-            "DiffID": "sha256:efafae78d70c98626c521c246827389128e7d7ea442db31bc433934647f0c791"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/bin/apt",
@@ -646,7 +646,9 @@
             "/usr/lib/x86_64-linux-gnu/libapt-private.so.0.0.0",
             "/usr/share/bash-completion/completions/apt",
             "/usr/share/bug/apt/script",
+            "/usr/share/doc/apt/NEWS.Debian.gz",
             "/usr/share/doc/apt/README.md.gz",
+            "/usr/share/doc/apt/changelog.gz",
             "/usr/share/doc/apt/copyright",
             "/usr/share/doc/apt/examples/apt.conf",
             "/usr/share/doc/apt/examples/configure-index",
@@ -1057,7 +1059,7 @@
           "Name": "ca-certificates",
           "Identifier": {
             "PURL": "pkg:deb/ubuntu/ca-certificates@20240203?arch=all\u0026distro=ubuntu-24.04",
-            "UID": "d5d695284ffa840a"
+            "UID": "cd72a9e243882c5"
           },
           "Version": "20240203",
           "Arch": "all",
@@ -1074,7 +1076,7 @@
           },
           "DependsOn": [
             "debconf@1.5.86ubuntu1",
-            "openssl@3.0.13-0ubuntu3.7"
+            "openssl@3.0.13-0ubuntu3.18"
           ],
           "Layer": {
             "Digest": "sha256:52ab058d967be6c8e4bedf96a255269c93baff259d9df8c1508141c501f96868",
@@ -2553,8 +2555,8 @@
             "Class": "official"
           },
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/share/doc/gcc-14-base/README.Debian.amd64.gz",
@@ -3318,23 +3320,23 @@
           "AnalyzedBy": "dpkg"
         },
         {
-          "ID": "libapt-pkg6.0t64@2.8.3",
+          "ID": "libapt-pkg6.0t64@2.8.4ubuntu0.1",
           "Name": "libapt-pkg6.0t64",
           "Identifier": {
-            "PURL": "pkg:deb/ubuntu/libapt-pkg6.0t64@2.8.3?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "13c83170fb967b56"
+            "PURL": "pkg:deb/ubuntu/libapt-pkg6.0t64@2.8.4ubuntu0.1?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "28fd45c105767dba"
           },
-          "Version": "2.8.3",
+          "Version": "2.8.4ubuntu0.1",
           "Arch": "amd64",
           "SrcName": "apt",
-          "SrcVersion": "2.8.3",
+          "SrcVersion": "2.8.4ubuntu0.1",
           "Licenses": [
             "GPL-2.0-or-later",
             "GPL-2.0-only",
             "BSD-3-Clause",
             "MIT"
           ],
-          "Maintainer": "Ubuntu Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
+          "Maintainer": "APT Development Team \u003cdeity@lists.debian.org\u003e",
           "Repository": {
             "Class": "official"
           },
@@ -3353,8 +3355,8 @@
             "zlib1g@1:1.3.dfsg-3.1ubuntu2.1"
           ],
           "Layer": {
-            "Digest": "sha256:01d7766a2e4a62b74e0bebf2cd12c47e675e9221174f6570854203e84ffe68b0",
-            "DiffID": "sha256:efafae78d70c98626c521c246827389128e7d7ea442db31bc433934647f0c791"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/lib/x86_64-linux-gnu/libapt-pkg.so.6.0.0",
@@ -4494,18 +4496,18 @@
           "AnalyzedBy": "dpkg"
         },
         {
-          "ID": "libexpat1@2.6.1-2ubuntu0.7",
+          "ID": "libexpat1@2.6.1-2ubuntu0.9",
           "Name": "libexpat1",
           "Identifier": {
-            "PURL": "pkg:deb/ubuntu/libexpat1@2.6.1-2ubuntu0.7?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "3e31380c458248b"
+            "PURL": "pkg:deb/ubuntu/libexpat1@2.6.1-2ubuntu0.9?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "f42db17efee7259b"
           },
           "Version": "2.6.1",
-          "Release": "2ubuntu0.7",
+          "Release": "2ubuntu0.9",
           "Arch": "amd64",
           "SrcName": "expat",
           "SrcVersion": "2.6.1",
-          "SrcRelease": "2ubuntu0.7",
+          "SrcRelease": "2ubuntu0.9",
           "Licenses": [
             "MIT"
           ],
@@ -4517,8 +4519,8 @@
             "libc6@2.39-0ubuntu8.7"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1",
@@ -4636,8 +4638,8 @@
             "libc6@2.39-0ubuntu8.7"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
@@ -4809,8 +4811,8 @@
             "libc6@2.39-0ubuntu8.7"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0"
@@ -5902,7 +5904,7 @@
           "Name": "libpython3-stdlib",
           "Identifier": {
             "PURL": "pkg:deb/ubuntu/libpython3-stdlib@3.12.3-0ubuntu2.1?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "d45d2213edb28a57"
+            "UID": "2ab4c63190a3f636"
           },
           "Version": "3.12.3",
           "Release": "0ubuntu2.1",
@@ -5915,11 +5917,11 @@
             "Class": "official"
           },
           "DependsOn": [
-            "libpython3.12-stdlib@3.12.3-1ubuntu0.17"
+            "libpython3.12-stdlib@3.12.3-1ubuntu0.18"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/share/doc/libpython3-stdlib/README.Debian",
@@ -5929,18 +5931,18 @@
           "AnalyzedBy": "dpkg"
         },
         {
-          "ID": "libpython3.12-minimal@3.12.3-1ubuntu0.17",
+          "ID": "libpython3.12-minimal@3.12.3-1ubuntu0.18",
           "Name": "libpython3.12-minimal",
           "Identifier": {
-            "PURL": "pkg:deb/ubuntu/libpython3.12-minimal@3.12.3-1ubuntu0.17?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "ce2011910ca0d62c"
+            "PURL": "pkg:deb/ubuntu/libpython3.12-minimal@3.12.3-1ubuntu0.18?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "35e105780e44fe9c"
           },
           "Version": "3.12.3",
-          "Release": "1ubuntu0.17",
+          "Release": "1ubuntu0.18",
           "Arch": "amd64",
           "SrcName": "python3.12",
           "SrcVersion": "3.12.3",
-          "SrcRelease": "1ubuntu0.17",
+          "SrcRelease": "1ubuntu0.18",
           "Licenses": [
             "GPL-2.0-only",
             "text://Redistribution and use in source and binary forms, with or without",
@@ -5960,11 +5962,11 @@
           },
           "DependsOn": [
             "libc6@2.39-0ubuntu8.7",
-            "libssl3t64@3.0.13-0ubuntu3.7"
+            "libssl3t64@3.0.13-0ubuntu3.18"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/lib/python3.12/__future__.py",
@@ -6253,18 +6255,18 @@
           "AnalyzedBy": "dpkg"
         },
         {
-          "ID": "libpython3.12-stdlib@3.12.3-1ubuntu0.17",
+          "ID": "libpython3.12-stdlib@3.12.3-1ubuntu0.18",
           "Name": "libpython3.12-stdlib",
           "Identifier": {
-            "PURL": "pkg:deb/ubuntu/libpython3.12-stdlib@3.12.3-1ubuntu0.17?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "1e92c5db7b9083a0"
+            "PURL": "pkg:deb/ubuntu/libpython3.12-stdlib@3.12.3-1ubuntu0.18?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "bd1856e663284cc9"
           },
           "Version": "3.12.3",
-          "Release": "1ubuntu0.17",
+          "Release": "1ubuntu0.18",
           "Arch": "amd64",
           "SrcName": "python3.12",
           "SrcVersion": "3.12.3",
-          "SrcRelease": "1ubuntu0.17",
+          "SrcRelease": "1ubuntu0.18",
           "Maintainer": "Ubuntu Core Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
           "Repository": {
             "Class": "official"
@@ -6277,7 +6279,7 @@
             "libffi8@3.4.6-1build1",
             "liblzma5@5.6.1+really5.4.5-1ubuntu0.2",
             "libncursesw6@6.4+20240113-1ubuntu2",
-            "libpython3.12-minimal@3.12.3-1ubuntu0.17",
+            "libpython3.12-minimal@3.12.3-1ubuntu0.18",
             "libreadline8t64@8.2-4build1",
             "libsqlite3-0@3.45.1-1ubuntu2.5",
             "libtinfo6@6.4+20240113-1ubuntu2",
@@ -6286,8 +6288,8 @@
             "tzdata@2026f-0ubuntu0.24.04.1"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/lib/python3.12/EXTERNALLY-MANAGED",
@@ -6691,7 +6693,7 @@
           "Name": "libsasl2-2",
           "Identifier": {
             "PURL": "pkg:deb/ubuntu/libsasl2-2@2.1.28%2Bdfsg1-5ubuntu3.1?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "d24872e48735a7c8"
+            "UID": "22d999a0e03bb3bc"
           },
           "Version": "2.1.28+dfsg1",
           "Release": "5ubuntu3.1",
@@ -6725,7 +6727,7 @@
           "DependsOn": [
             "libc6@2.39-0ubuntu8.7",
             "libsasl2-modules-db@2.1.28+dfsg1-5ubuntu3.1",
-            "libssl3t64@3.0.13-0ubuntu3.7"
+            "libssl3t64@3.0.13-0ubuntu3.18"
           ],
           "Layer": {
             "Digest": "sha256:52ab058d967be6c8e4bedf96a255269c93baff259d9df8c1508141c501f96868",
@@ -7104,18 +7106,18 @@
           "AnalyzedBy": "dpkg"
         },
         {
-          "ID": "libssl3t64@3.0.13-0ubuntu3.7",
+          "ID": "libssl3t64@3.0.13-0ubuntu3.18",
           "Name": "libssl3t64",
           "Identifier": {
-            "PURL": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.7?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "f0c340d1caf91fd4"
+            "PURL": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.18?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "bc675858b28234e5"
           },
           "Version": "3.0.13",
-          "Release": "0ubuntu3.7",
+          "Release": "0ubuntu3.18",
           "Arch": "amd64",
           "SrcName": "openssl",
           "SrcVersion": "3.0.13",
-          "SrcRelease": "0ubuntu3.7",
+          "SrcRelease": "0ubuntu3.18",
           "Licenses": [
             "Apache-2.0",
             "Artistic-2.0",
@@ -7130,8 +7132,8 @@
             "libc6@2.39-0ubuntu8.7"
           ],
           "Layer": {
-            "Digest": "sha256:01d7766a2e4a62b74e0bebf2cd12c47e675e9221174f6570854203e84ffe68b0",
-            "DiffID": "sha256:efafae78d70c98626c521c246827389128e7d7ea442db31bc433934647f0c791"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
@@ -7169,8 +7171,8 @@
             "libgcc-s1@14.2.0-4ubuntu2~24.04.1"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
@@ -7760,8 +7762,8 @@
             "Class": "official"
           },
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/share/bug/media-types/presubj",
@@ -7984,8 +7986,8 @@
             "Class": "official"
           },
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/share/doc/netbase/changelog.gz",
@@ -7994,29 +7996,29 @@
           "AnalyzedBy": "dpkg"
         },
         {
-          "ID": "openssl@3.0.13-0ubuntu3.7",
+          "ID": "openssl@3.0.13-0ubuntu3.18",
           "Name": "openssl",
           "Identifier": {
-            "PURL": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.7?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "7be17c26fb75f242"
+            "PURL": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.18?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "bd1e2b0d0c8f9014"
           },
           "Version": "3.0.13",
-          "Release": "0ubuntu3.7",
+          "Release": "0ubuntu3.18",
           "Arch": "amd64",
           "SrcName": "openssl",
           "SrcVersion": "3.0.13",
-          "SrcRelease": "0ubuntu3.7",
+          "SrcRelease": "0ubuntu3.18",
           "Maintainer": "Ubuntu Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
           "Repository": {
             "Class": "official"
           },
           "DependsOn": [
             "libc6@2.39-0ubuntu8.7",
-            "libssl3t64@3.0.13-0ubuntu3.7"
+            "libssl3t64@3.0.13-0ubuntu3.18"
           ],
           "Layer": {
-            "Digest": "sha256:52ab058d967be6c8e4bedf96a255269c93baff259d9df8c1508141c501f96868",
-            "DiffID": "sha256:4410fdc70df989811b6652f126f81ac63c1c327567c23496f875fd4760695730"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/bin/c_rehash",
@@ -9486,7 +9488,7 @@
           "Name": "python3",
           "Identifier": {
             "PURL": "pkg:deb/ubuntu/python3@3.12.3-0ubuntu2.1?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "d76d88c610bd4909"
+            "UID": "7308a810fa08569c"
           },
           "Version": "3.12.3",
           "Release": "0ubuntu2.1",
@@ -9500,11 +9502,11 @@
           },
           "DependsOn": [
             "libpython3-stdlib@3.12.3-0ubuntu2.1",
-            "python3.12@3.12.3-1ubuntu0.17"
+            "python3.12@3.12.3-1ubuntu0.18"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/lib/valgrind/python3.supp",
@@ -9539,8 +9541,8 @@
             "dpkg@1.22.6ubuntu6.5"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/bin/py3clean",
@@ -9562,18 +9564,18 @@
           "AnalyzedBy": "dpkg"
         },
         {
-          "ID": "python3.12@3.12.3-1ubuntu0.17",
+          "ID": "python3.12@3.12.3-1ubuntu0.18",
           "Name": "python3.12",
           "Identifier": {
-            "PURL": "pkg:deb/ubuntu/python3.12@3.12.3-1ubuntu0.17?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "edb9900faf32502b"
+            "PURL": "pkg:deb/ubuntu/python3.12@3.12.3-1ubuntu0.18?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "c744263fa5f729c7"
           },
           "Version": "3.12.3",
-          "Release": "1ubuntu0.17",
+          "Release": "1ubuntu0.18",
           "Arch": "amd64",
           "SrcName": "python3.12",
           "SrcVersion": "3.12.3",
-          "SrcRelease": "1ubuntu0.17",
+          "SrcRelease": "1ubuntu0.18",
           "Licenses": [
             "GPL-2.0-only",
             "text://Redistribution and use in source and binary forms, with or without",
@@ -9592,14 +9594,14 @@
             "Class": "official"
           },
           "DependsOn": [
-            "libpython3.12-stdlib@3.12.3-1ubuntu0.17",
+            "libpython3.12-stdlib@3.12.3-1ubuntu0.18",
             "media-types@10.1.0",
-            "python3.12-minimal@3.12.3-1ubuntu0.17",
+            "python3.12-minimal@3.12.3-1ubuntu0.18",
             "tzdata@2026f-0ubuntu0.24.04.1"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/bin/pydoc3.12",
@@ -9621,18 +9623,18 @@
           "AnalyzedBy": "dpkg"
         },
         {
-          "ID": "python3.12-minimal@3.12.3-1ubuntu0.17",
+          "ID": "python3.12-minimal@3.12.3-1ubuntu0.18",
           "Name": "python3.12-minimal",
           "Identifier": {
-            "PURL": "pkg:deb/ubuntu/python3.12-minimal@3.12.3-1ubuntu0.17?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "655d38323c558157"
+            "PURL": "pkg:deb/ubuntu/python3.12-minimal@3.12.3-1ubuntu0.18?arch=amd64\u0026distro=ubuntu-24.04",
+            "UID": "d91595c0f7ec708e"
           },
           "Version": "3.12.3",
-          "Release": "1ubuntu0.17",
+          "Release": "1ubuntu0.18",
           "Arch": "amd64",
           "SrcName": "python3.12",
           "SrcVersion": "3.12.3",
-          "SrcRelease": "1ubuntu0.17",
+          "SrcRelease": "1ubuntu0.18",
           "Licenses": [
             "GPL-2.0-only",
             "text://Redistribution and use in source and binary forms, with or without",
@@ -9651,13 +9653,13 @@
             "Class": "official"
           },
           "DependsOn": [
-            "libexpat1@2.6.1-2ubuntu0.7",
-            "libpython3.12-minimal@3.12.3-1ubuntu0.17",
+            "libexpat1@2.6.1-2ubuntu0.9",
+            "libpython3.12-minimal@3.12.3-1ubuntu0.18",
             "zlib1g@1:1.3.dfsg-3.1ubuntu2.1"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/bin/python3.12",
@@ -9938,8 +9940,8 @@
             "debconf@1.5.86ubuntu1"
           ],
           "Layer": {
-            "Digest": "sha256:302ed7851ea76f42d75b7de756bea98f56a7fa14d12eafaa18d7fb3267261422",
-            "DiffID": "sha256:098cbbd32f6a037cea7ccd5ba87a373e008a2b0832c7d3f87bb3e4d5f9b150db"
+            "Digest": "sha256:7c7ea07fdba5b1cb0e155c576a21d54424e5a30a59acf582aa7464df6f02a37f",
+            "DiffID": "sha256:fcdaa60515f79e5ba9f9cddcd218d12bc8298b8de5720488b10d374ea262fcde"
           },
           "InstalledFiles": [
             "/usr/share/doc/tzdata/NEWS.Debian.gz",
@@ -10829,528 +10831,6 @@
           ],
           "AnalyzedBy": "dpkg"
         }
-      ],
-      "Vulnerabilities": [
-        {
-          "VulnerabilityID": "CVE-2026-109518",
-          "PkgID": "apt@2.8.3",
-          "PkgName": "apt",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/ubuntu/apt@2.8.3?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "c00ad48eba4b6e1"
-          },
-          "InstalledVersion": "2.8.3",
-          "FixedVersion": "2.8.4ubuntu0.1",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:01d7766a2e4a62b74e0bebf2cd12c47e675e9221174f6570854203e84ffe68b0",
-            "DiffID": "sha256:efafae78d70c98626c521c246827389128e7d7ea442db31bc433934647f0c791"
-          },
-          "SeveritySource": "ubuntu",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-109518",
-          "DataSource": {
-            "ID": "ubuntu",
-            "Name": "Ubuntu CVE Tracker",
-            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
-          },
-          "Fingerprint": "sha256:533deb7ce3fa5da866bb06c6d66fcf253abdb8f7a12ed57c9d63d95d35cfa6f4",
-          "Title": "apt: apt: Remote code execution via hard link reuse during package download retries",
-          "Description": "On Debian, Ubuntu, and derivative Linux distributions, an on-path attacker who can manipulate the HTTP traffic (including a malicious mirror or proxy) between an APT client and an archive server triggered by a package install can trick the client into installing an attacker-controlled unverified package and achieve remote code execution with root privileges.\n\n\n\nThe vulnerability is caused by the reuse of hard links and requires the client to follow redirects and retry the download of package files. It requires the client to have a non-zero Acquire::Retries configuration setting; the value 3 is the default starting with Debian 12 (bookworm) and Ubuntu 22.04 LTS (Jammy Jellyfish), so older releases are unaffected in a default configuration",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-62",
-            "CWE-367"
-          ],
-          "VendorSeverity": {
-            "redhat": 3,
-            "ubuntu": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 8.1
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/11/04/12",
-            "https://access.redhat.com/security/cve/CVE-2026-109518",
-            "https://lists.debian.org/debian-lts-announce/2026/11/msg00004.html",
-            "https://lists.debian.org/debian-security-announce/2026/msg00526.html",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-109518",
-            "https://ubuntu.com/blog/apt-vulnerability-fixes-available",
-            "https://ubuntu.com/security/notices/USN-8996-1",
-            "https://www.cve.org/CVERecord?id=CVE-2026-109518"
-          ],
-          "PublishedDate": "2026-11-04T16:17:33.01Z",
-          "LastModifiedDate": "2026-11-12T20:04:52.377Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-109518",
-          "PkgID": "libapt-pkg6.0t64@2.8.3",
-          "PkgName": "libapt-pkg6.0t64",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/ubuntu/libapt-pkg6.0t64@2.8.3?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "13c83170fb967b56"
-          },
-          "InstalledVersion": "2.8.3",
-          "FixedVersion": "2.8.4ubuntu0.1",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:01d7766a2e4a62b74e0bebf2cd12c47e675e9221174f6570854203e84ffe68b0",
-            "DiffID": "sha256:efafae78d70c98626c521c246827389128e7d7ea442db31bc433934647f0c791"
-          },
-          "SeveritySource": "ubuntu",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-109518",
-          "DataSource": {
-            "ID": "ubuntu",
-            "Name": "Ubuntu CVE Tracker",
-            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
-          },
-          "Fingerprint": "sha256:6e4ccf380e28878105a29597f50e2c31127eb311ed4f23cbe69e7365c28d1d96",
-          "Title": "apt: apt: Remote code execution via hard link reuse during package download retries",
-          "Description": "On Debian, Ubuntu, and derivative Linux distributions, an on-path attacker who can manipulate the HTTP traffic (including a malicious mirror or proxy) between an APT client and an archive server triggered by a package install can trick the client into installing an attacker-controlled unverified package and achieve remote code execution with root privileges.\n\n\n\nThe vulnerability is caused by the reuse of hard links and requires the client to follow redirects and retry the download of package files. It requires the client to have a non-zero Acquire::Retries configuration setting; the value 3 is the default starting with Debian 12 (bookworm) and Ubuntu 22.04 LTS (Jammy Jellyfish), so older releases are unaffected in a default configuration",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-62",
-            "CWE-367"
-          ],
-          "VendorSeverity": {
-            "redhat": 3,
-            "ubuntu": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 8.1
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/11/04/12",
-            "https://access.redhat.com/security/cve/CVE-2026-109518",
-            "https://lists.debian.org/debian-lts-announce/2026/11/msg00004.html",
-            "https://lists.debian.org/debian-security-announce/2026/msg00526.html",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-109518",
-            "https://ubuntu.com/blog/apt-vulnerability-fixes-available",
-            "https://ubuntu.com/security/notices/USN-8996-1",
-            "https://www.cve.org/CVERecord?id=CVE-2026-109518"
-          ],
-          "PublishedDate": "2026-11-04T16:17:33.01Z",
-          "LastModifiedDate": "2026-11-12T20:04:52.377Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-45447",
-          "PkgID": "libssl3t64@3.0.13-0ubuntu3.7",
-          "PkgName": "libssl3t64",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.7?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "f0c340d1caf91fd4"
-          },
-          "InstalledVersion": "3.0.13-0ubuntu3.7",
-          "FixedVersion": "3.0.13-0ubuntu3.11",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:01d7766a2e4a62b74e0bebf2cd12c47e675e9221174f6570854203e84ffe68b0",
-            "DiffID": "sha256:efafae78d70c98626c521c246827389128e7d7ea442db31bc433934647f0c791"
-          },
-          "SeveritySource": "ubuntu",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45447",
-          "DataSource": {
-            "ID": "ubuntu",
-            "Name": "Ubuntu CVE Tracker",
-            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
-          },
-          "Fingerprint": "sha256:9508f95fce0f7e681253bfbd8728d1fb57db21f751636ff764f0e74bbfc01b81",
-          "Title": "openssl: Heap Use-After-Free in OpenSSL PKCS7_verify()",
-          "Description": "Issue summary: A specially crafted PKCS#7 or S/MIME signed message could\ntrigger a use-after-free during PKCS#7 signature verification.\n\nImpact summary: A use-after-free may result in process crashes, heap\ncorruption, or potentially remote code execution.\n\nWhen processing a PKCS#7 or S/MIME signed message, if the SignedData\ndigestAlgorithms field is present as an empty ASN.1 SET, OpenSSL may\nincorrectly free a caller-owned BIO during PKCS7_verify(). A subsequent\nuse of the BIO by the calling application results in a use-after-free\ncondition.\n\nIn the common case this occurs when the application later calls\nBIO_free() on the BIO originally passed to PKCS7_verify(). Depending\non allocator behavior and application-specific BIO usage patterns, this\nmay result in a crash or other memory corruption. In some application\ncontexts this may potentially be exploitable for remote code execution.\n\nApplications that process PKCS#7 or S/MIME signed messages using OpenSSL\nPKCS#7 APIs may be affected. Applications using the CMS APIs for this\nprocessing are not affected.\n\nThe FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this\nissue, as the affected code is outside the OpenSSL FIPS module boundary.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-416",
-            "CWE-825"
-          ],
-          "VendorSeverity": {
-            "alma": 3,
-            "amazon": 3,
-            "azure": 3,
-            "julia": 3,
-            "oracle-oval": 2,
-            "photon": 3,
-            "redhat": 3,
-            "rocky": 3,
-            "ubuntu": 3
-          },
-          "CVSS": {
-            "julia": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 8.8
-            },
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 8.1
-            }
-          },
-          "References": [
-            "https://access.redhat.com/errata/RHSA-2026:25237",
-            "https://access.redhat.com/errata/RHSA-2026:25239",
-            "https://access.redhat.com/errata/RHSA-2026:26275",
-            "https://access.redhat.com/errata/RHSA-2026:26319",
-            "https://access.redhat.com/errata/RHSA-2026:29197",
-            "https://access.redhat.com/errata/RHSA-2026:34102",
-            "https://access.redhat.com/errata/RHSA-2026:35869",
-            "https://access.redhat.com/errata/RHSA-2026:36215",
-            "https://access.redhat.com/errata/RHSA-2026:36217",
-            "https://access.redhat.com/errata/RHSA-2026:39009",
-            "https://access.redhat.com/errata/RHSA-2026:39012",
-            "https://access.redhat.com/errata/RHSA-2026:39981",
-            "https://access.redhat.com/errata/RHSA-2026:44438",
-            "https://access.redhat.com/errata/RHSA-2026:47735",
-            "https://access.redhat.com/errata/RHSA-2026:47737",
-            "https://access.redhat.com/errata/RHSA-2026:58563",
-            "https://access.redhat.com/errata/RHSA-2026:58981",
-            "https://access.redhat.com/errata/RHSA-2026:59831",
-            "https://access.redhat.com/errata/RHSA-2026:66524",
-            "https://access.redhat.com/security/cve/CVE-2026-45447",
-            "https://bugzilla.redhat.com/2481898",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481879",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481880",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481881",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481882",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481884",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481885",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481887",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481890",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481891",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481892",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481893",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481894",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481896",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481897",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481898",
-            "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-34180",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-34181",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-34182",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-34183",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42764",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42766",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42767",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42768",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42769",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42770",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-45445",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-45446",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-45447",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-7383",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-9076",
-            "https://errata.almalinux.org/9/ALSA-2026-44438.html",
-            "https://errata.rockylinux.org/RLSA-2026:25237",
-            "https://github.com/advisories/GHSA-f684-cpcq-j565",
-            "https://github.com/openssl/openssl/commit/3aad5eb7af4de4ee0633c30a8541a54d9bbde63c",
-            "https://github.com/openssl/openssl/commit/7d4a980c62258c5910cc883936e0c8dbab4d75a8",
-            "https://github.com/openssl/openssl/commit/9dfd688ad2290fc5075cacbc9bf0c9a93eefed54",
-            "https://github.com/openssl/openssl/commit/a541ae8bfe849a30cc885e8780715c0f488e496c",
-            "https://github.com/openssl/openssl/commit/c505d7559da5d5f9f2c3913c6883a5562ce7273e",
-            "https://github.com/openssl/security/commit/3aad5eb7af4de4ee0633c30a8541a54d9bbde63c",
-            "https://github.com/openssl/security/commit/7d4a980c62258c5910cc883936e0c8dbab4d75a8",
-            "https://github.com/openssl/security/commit/9dfd688ad2290fc5075cacbc9bf0c9a93eefed54",
-            "https://github.com/openssl/security/commit/a541ae8bfe849a30cc885e8780715c0f488e496c",
-            "https://github.com/openssl/security/commit/c505d7559da5d5f9f2c3913c6883a5562ce7273e",
-            "https://linux.oracle.com/cve/CVE-2026-45447.html",
-            "https://linux.oracle.com/errata/ELSA-2026-50379.html",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-45447",
-            "https://openssl-library.org/news/secadv/20260609.txt",
-            "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-45447.json",
-            "https://ubuntu.com/security/notices/USN-8414-1",
-            "https://ubuntu.com/security/notices/USN-8414-2",
-            "https://www.cve.org/CVERecord?id=CVE-2026-45447"
-          ],
-          "PublishedDate": "2026-06-09T17:17:19.277Z",
-          "LastModifiedDate": "2026-09-18T13:18:26.343Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-84782",
-          "PkgID": "libssl3t64@3.0.13-0ubuntu3.7",
-          "PkgName": "libssl3t64",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.7?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "f0c340d1caf91fd4"
-          },
-          "InstalledVersion": "3.0.13-0ubuntu3.7",
-          "FixedVersion": "3.0.13-0ubuntu3.16",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:01d7766a2e4a62b74e0bebf2cd12c47e675e9221174f6570854203e84ffe68b0",
-            "DiffID": "sha256:efafae78d70c98626c521c246827389128e7d7ea442db31bc433934647f0c791"
-          },
-          "SeveritySource": "ubuntu",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84782",
-          "DataSource": {
-            "ID": "ubuntu",
-            "Name": "Ubuntu CVE Tracker",
-            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
-          },
-          "Fingerprint": "sha256:2d611004915bcf695dd17b7f92accf4fc9a33f33f765d972d672320496b93c0c",
-          "Title": "openssl: compat-openssl: openssl: Information disclosure via DTLS handshake retransmission",
-          "Description": "Issue summary: The DTLS retransmission logic does not correctly handle\na handshake message write that is suspended part-way through.\nThe retransmitted message can be read past the message buffer and\nthe retransmission overwrites the internal state the suspended write\nneeds to resume correctly.\n\nImpact summary: The retransmitted message can disclose a heap memory\nto the peer as plaintext handshake data or cause a crash and a Denial\nof Service when the read reaches an unmapped memory region.\n\nCWE: CWE-125: Out-of-bounds Read\n\nDescription: DTLS handshake messages can be written out in multiple\nfragments, and a write can suspend mid-message (returning WANT_WRITE)\nif the underlying transport temporarily cannot accept more data. While\nsuch a write is suspended, the DTLS retransmission timer may\nindependently fire and ask the retransmission logic to resend an\nearlier, already-acknowledged-as-sent message from its retransmit\nqueue.\n\nThe retransmission logic reused the same internal buffer and position\ntracking as the message that was still being written, without\nresetting the position back to the start of the message being\nretransmitted. As a result the retransmission was read starting from\nwherever the suspended write had left off, producing a mislabelled\nmessage whose body was leftover bytes from the other, larger message\nstill in flight - content that was never meant to be sent at that\npoint, and which could run past the end of the allocated buffer.\n\nSeparately, even when the retransmission is positioned correctly,\nallowing it to run to completion while another write is suspended\noverwrites the same shared bookkeeping that the suspended write\ndepends on to resume. When the application later resumes the\nsuspended write (via a subsequent SSL_read(), SSL_write(),\nSSL_accept(), or SSL_connect() call), it finds that bookkeeping in a\nstate inconsistent with the message and aborts the process in\na debugging build.\n\nThe fix resets the retransmission's read position to the start of the\nmessage before resending, and skips retransmission entirely whenever a\nhandshake write is still suspended, deferring to the next call that\nresumes it instead.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-125"
-          ],
-          "VendorSeverity": {
-            "alma": 2,
-            "amazon": 3,
-            "azure": 3,
-            "julia": 3,
-            "oracle-oval": 3,
-            "redhat": 3,
-            "rocky": 3,
-            "ubuntu": 3
-          },
-          "CVSS": {
-            "julia": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H",
-              "V3Score": 8.2
-            },
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H",
-              "V3Score": 7.4
-            }
-          },
-          "References": [
-            "https://access.redhat.com/errata/RHSA-2026:76918",
-            "https://access.redhat.com/errata/RHSA-2026:80514",
-            "https://access.redhat.com/security/cve/CVE-2026-84782",
-            "https://bugzilla.redhat.com/2517560",
-            "https://bugzilla.redhat.com/2537080",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2537080",
-            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
-            "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84782",
-            "https://errata.almalinux.org/9/ALSA-2026-80514.html",
-            "https://errata.rockylinux.org/RLSA-2026:76918",
-            "https://github.com/advisories/GHSA-6w84-hw79-7wgf",
-            "https://github.com/openssl/openssl/commit/906cf0ef1c85ca40ce69163e9086d6d3fe292943",
-            "https://github.com/openssl/openssl/commit/9f6b34422af7eb5dac61322e33dac1ae989fa628",
-            "https://github.com/openssl/openssl/commit/a383dafdd754eb5b22bf45e37e1bff9d07277a58",
-            "https://github.com/openssl/openssl/commit/d951e02ede8f6a6ff8150546db44b34f0518192c",
-            "https://linux.oracle.com/cve/CVE-2026-84782.html",
-            "https://linux.oracle.com/errata/ELSA-2026-85968.html",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-84782",
-            "https://openssl-library.org/news/secadv/20260929.txt",
-            "https://openssl-library.org/news/vulnerabilities/#CVE-2026-84782",
-            "https://ubuntu.com/security/notices/USN-8847-1",
-            "https://ubuntu.com/security/notices/USN-8847-2",
-            "https://www.cve.org/CVERecord?id=CVE-2026-84782"
-          ],
-          "PublishedDate": "2026-09-29T16:17:12.5Z",
-          "LastModifiedDate": "2026-11-10T13:19:41.003Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-45447",
-          "PkgID": "openssl@3.0.13-0ubuntu3.7",
-          "PkgName": "openssl",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.7?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "7be17c26fb75f242"
-          },
-          "InstalledVersion": "3.0.13-0ubuntu3.7",
-          "FixedVersion": "3.0.13-0ubuntu3.11",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:52ab058d967be6c8e4bedf96a255269c93baff259d9df8c1508141c501f96868",
-            "DiffID": "sha256:4410fdc70df989811b6652f126f81ac63c1c327567c23496f875fd4760695730"
-          },
-          "SeveritySource": "ubuntu",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45447",
-          "DataSource": {
-            "ID": "ubuntu",
-            "Name": "Ubuntu CVE Tracker",
-            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
-          },
-          "Fingerprint": "sha256:6d167a3882f845ee777c7e8008b5cb7a07035f74f78c45c926ac56a019da9a2c",
-          "Title": "openssl: Heap Use-After-Free in OpenSSL PKCS7_verify()",
-          "Description": "Issue summary: A specially crafted PKCS#7 or S/MIME signed message could\ntrigger a use-after-free during PKCS#7 signature verification.\n\nImpact summary: A use-after-free may result in process crashes, heap\ncorruption, or potentially remote code execution.\n\nWhen processing a PKCS#7 or S/MIME signed message, if the SignedData\ndigestAlgorithms field is present as an empty ASN.1 SET, OpenSSL may\nincorrectly free a caller-owned BIO during PKCS7_verify(). A subsequent\nuse of the BIO by the calling application results in a use-after-free\ncondition.\n\nIn the common case this occurs when the application later calls\nBIO_free() on the BIO originally passed to PKCS7_verify(). Depending\non allocator behavior and application-specific BIO usage patterns, this\nmay result in a crash or other memory corruption. In some application\ncontexts this may potentially be exploitable for remote code execution.\n\nApplications that process PKCS#7 or S/MIME signed messages using OpenSSL\nPKCS#7 APIs may be affected. Applications using the CMS APIs for this\nprocessing are not affected.\n\nThe FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this\nissue, as the affected code is outside the OpenSSL FIPS module boundary.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-416",
-            "CWE-825"
-          ],
-          "VendorSeverity": {
-            "alma": 3,
-            "amazon": 3,
-            "azure": 3,
-            "julia": 3,
-            "oracle-oval": 2,
-            "photon": 3,
-            "redhat": 3,
-            "rocky": 3,
-            "ubuntu": 3
-          },
-          "CVSS": {
-            "julia": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 8.8
-            },
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 8.1
-            }
-          },
-          "References": [
-            "https://access.redhat.com/errata/RHSA-2026:25237",
-            "https://access.redhat.com/errata/RHSA-2026:25239",
-            "https://access.redhat.com/errata/RHSA-2026:26275",
-            "https://access.redhat.com/errata/RHSA-2026:26319",
-            "https://access.redhat.com/errata/RHSA-2026:29197",
-            "https://access.redhat.com/errata/RHSA-2026:34102",
-            "https://access.redhat.com/errata/RHSA-2026:35869",
-            "https://access.redhat.com/errata/RHSA-2026:36215",
-            "https://access.redhat.com/errata/RHSA-2026:36217",
-            "https://access.redhat.com/errata/RHSA-2026:39009",
-            "https://access.redhat.com/errata/RHSA-2026:39012",
-            "https://access.redhat.com/errata/RHSA-2026:39981",
-            "https://access.redhat.com/errata/RHSA-2026:44438",
-            "https://access.redhat.com/errata/RHSA-2026:47735",
-            "https://access.redhat.com/errata/RHSA-2026:47737",
-            "https://access.redhat.com/errata/RHSA-2026:58563",
-            "https://access.redhat.com/errata/RHSA-2026:58981",
-            "https://access.redhat.com/errata/RHSA-2026:59831",
-            "https://access.redhat.com/errata/RHSA-2026:66524",
-            "https://access.redhat.com/security/cve/CVE-2026-45447",
-            "https://bugzilla.redhat.com/2481898",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481879",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481880",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481881",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481882",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481884",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481885",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481887",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481890",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481891",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481892",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481893",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481894",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481896",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481897",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2481898",
-            "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-34180",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-34181",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-34182",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-34183",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42764",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42766",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42767",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42768",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42769",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42770",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-45445",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-45446",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-45447",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-7383",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-9076",
-            "https://errata.almalinux.org/9/ALSA-2026-44438.html",
-            "https://errata.rockylinux.org/RLSA-2026:25237",
-            "https://github.com/advisories/GHSA-f684-cpcq-j565",
-            "https://github.com/openssl/openssl/commit/3aad5eb7af4de4ee0633c30a8541a54d9bbde63c",
-            "https://github.com/openssl/openssl/commit/7d4a980c62258c5910cc883936e0c8dbab4d75a8",
-            "https://github.com/openssl/openssl/commit/9dfd688ad2290fc5075cacbc9bf0c9a93eefed54",
-            "https://github.com/openssl/openssl/commit/a541ae8bfe849a30cc885e8780715c0f488e496c",
-            "https://github.com/openssl/openssl/commit/c505d7559da5d5f9f2c3913c6883a5562ce7273e",
-            "https://github.com/openssl/security/commit/3aad5eb7af4de4ee0633c30a8541a54d9bbde63c",
-            "https://github.com/openssl/security/commit/7d4a980c62258c5910cc883936e0c8dbab4d75a8",
-            "https://github.com/openssl/security/commit/9dfd688ad2290fc5075cacbc9bf0c9a93eefed54",
-            "https://github.com/openssl/security/commit/a541ae8bfe849a30cc885e8780715c0f488e496c",
-            "https://github.com/openssl/security/commit/c505d7559da5d5f9f2c3913c6883a5562ce7273e",
-            "https://linux.oracle.com/cve/CVE-2026-45447.html",
-            "https://linux.oracle.com/errata/ELSA-2026-50379.html",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-45447",
-            "https://openssl-library.org/news/secadv/20260609.txt",
-            "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-45447.json",
-            "https://ubuntu.com/security/notices/USN-8414-1",
-            "https://ubuntu.com/security/notices/USN-8414-2",
-            "https://www.cve.org/CVERecord?id=CVE-2026-45447"
-          ],
-          "PublishedDate": "2026-06-09T17:17:19.277Z",
-          "LastModifiedDate": "2026-09-18T13:18:26.343Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-84782",
-          "PkgID": "openssl@3.0.13-0ubuntu3.7",
-          "PkgName": "openssl",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.7?arch=amd64\u0026distro=ubuntu-24.04",
-            "UID": "7be17c26fb75f242"
-          },
-          "InstalledVersion": "3.0.13-0ubuntu3.7",
-          "FixedVersion": "3.0.13-0ubuntu3.16",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:52ab058d967be6c8e4bedf96a255269c93baff259d9df8c1508141c501f96868",
-            "DiffID": "sha256:4410fdc70df989811b6652f126f81ac63c1c327567c23496f875fd4760695730"
-          },
-          "SeveritySource": "ubuntu",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84782",
-          "DataSource": {
-            "ID": "ubuntu",
-            "Name": "Ubuntu CVE Tracker",
-            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
-          },
-          "Fingerprint": "sha256:090dc0b53b21fda9b55ec5d3a151b1c4e31ac2ee92e75b49bdbf2f15600f798e",
-          "Title": "openssl: compat-openssl: openssl: Information disclosure via DTLS handshake retransmission",
-          "Description": "Issue summary: The DTLS retransmission logic does not correctly handle\na handshake message write that is suspended part-way through.\nThe retransmitted message can be read past the message buffer and\nthe retransmission overwrites the internal state the suspended write\nneeds to resume correctly.\n\nImpact summary: The retransmitted message can disclose a heap memory\nto the peer as plaintext handshake data or cause a crash and a Denial\nof Service when the read reaches an unmapped memory region.\n\nCWE: CWE-125: Out-of-bounds Read\n\nDescription: DTLS handshake messages can be written out in multiple\nfragments, and a write can suspend mid-message (returning WANT_WRITE)\nif the underlying transport temporarily cannot accept more data. While\nsuch a write is suspended, the DTLS retransmission timer may\nindependently fire and ask the retransmission logic to resend an\nearlier, already-acknowledged-as-sent message from its retransmit\nqueue.\n\nThe retransmission logic reused the same internal buffer and position\ntracking as the message that was still being written, without\nresetting the position back to the start of the message being\nretransmitted. As a result the retransmission was read starting from\nwherever the suspended write had left off, producing a mislabelled\nmessage whose body was leftover bytes from the other, larger message\nstill in flight - content that was never meant to be sent at that\npoint, and which could run past the end of the allocated buffer.\n\nSeparately, even when the retransmission is positioned correctly,\nallowing it to run to completion while another write is suspended\noverwrites the same shared bookkeeping that the suspended write\ndepends on to resume. When the application later resumes the\nsuspended write (via a subsequent SSL_read(), SSL_write(),\nSSL_accept(), or SSL_connect() call), it finds that bookkeeping in a\nstate inconsistent with the message and aborts the process in\na debugging build.\n\nThe fix resets the retransmission's read position to the start of the\nmessage before resending, and skips retransmission entirely whenever a\nhandshake write is still suspended, deferring to the next call that\nresumes it instead.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-125"
-          ],
-          "VendorSeverity": {
-            "alma": 2,
-            "amazon": 3,
-            "azure": 3,
-            "julia": 3,
-            "oracle-oval": 3,
-            "redhat": 3,
-            "rocky": 3,
-            "ubuntu": 3
-          },
-          "CVSS": {
-            "julia": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H",
-              "V3Score": 8.2
-            },
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H",
-              "V3Score": 7.4
-            }
-          },
-          "References": [
-            "https://access.redhat.com/errata/RHSA-2026:76918",
-            "https://access.redhat.com/errata/RHSA-2026:80514",
-            "https://access.redhat.com/security/cve/CVE-2026-84782",
-            "https://bugzilla.redhat.com/2517560",
-            "https://bugzilla.redhat.com/2537080",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2537080",
-            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
-            "https://creativecommons.org/licenses/by/4.0/",
-            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84782",
-            "https://errata.almalinux.org/9/ALSA-2026-80514.html",
-            "https://errata.rockylinux.org/RLSA-2026:76918",
-            "https://github.com/advisories/GHSA-6w84-hw79-7wgf",
-            "https://github.com/openssl/openssl/commit/906cf0ef1c85ca40ce69163e9086d6d3fe292943",
-            "https://github.com/openssl/openssl/commit/9f6b34422af7eb5dac61322e33dac1ae989fa628",
-            "https://github.com/openssl/openssl/commit/a383dafdd754eb5b22bf45e37e1bff9d07277a58",
-            "https://github.com/openssl/openssl/commit/d951e02ede8f6a6ff8150546db44b34f0518192c",
-            "https://linux.oracle.com/cve/CVE-2026-84782.html",
-            "https://linux.oracle.com/errata/ELSA-2026-85968.html",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-84782",
-            "https://openssl-library.org/news/secadv/20260929.txt",
-            "https://openssl-library.org/news/vulnerabilities/#CVE-2026-84782",
-            "https://ubuntu.com/security/notices/USN-8847-1",
-            "https://ubuntu.com/security/notices/USN-8847-2",
-            "https://www.cve.org/CVERecord?id=CVE-2026-84782"
-          ],
-          "PublishedDate": "2026-09-29T16:17:12.5Z",
-          "LastModifiedDate": "2026-11-10T13:19:41.003Z"
-        }
       ]
     },
     {
@@ -11369,8 +10849,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/jinja2-3.1.6.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11386,8 +10866,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/markupsafe-3.0.4.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11403,8 +10883,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/pyyaml-6.0.4.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11420,8 +10900,8 @@
             "BSD-2-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/pygments-2.21.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11437,8 +10917,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/annotated_doc-0.0.7.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11454,8 +10934,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/annotated_types-0.8.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11471,8 +10951,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/anyio-4.16.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11488,8 +10968,8 @@
             "LGPL-3.0-only"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11505,8 +10985,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11522,8 +11002,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/click-8.5.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11539,8 +11019,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/cuda_bindings-13.5.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11556,8 +11036,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/cuda_pathfinder-1.9.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11570,8 +11050,8 @@
           },
           "Version": "13.2.2",
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/cuda_toolkit-13.2.2.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11587,8 +11067,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/filelock-4.3.2.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11604,8 +11084,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/fsspec-2026.9.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11621,8 +11101,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/h11-0.16.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11638,8 +11118,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/hf_xet-1.8.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11655,8 +11135,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/httpcore2-2.16.2.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11672,8 +11152,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/httpx2-2.16.2.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11689,8 +11169,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/huggingface_hub-2.5.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11706,8 +11186,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/idna-3.20.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11723,8 +11203,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11740,8 +11220,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11757,8 +11237,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11774,8 +11254,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11791,8 +11271,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/markdown_it_py-4.3.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11808,8 +11288,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/mdurl-0.1.2.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11825,8 +11305,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11842,8 +11322,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/mpmath-1.3.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11859,8 +11339,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/networkx-3.7.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11876,8 +11356,8 @@
             "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/numpy-2.5.5.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11893,8 +11373,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cublas-13.4.1.3.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11910,8 +11390,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cuda_cccl-13.3.5.0.6.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11927,8 +11407,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cuda_cupti-13.2.86.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11944,8 +11424,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cuda_nvrtc-13.2.86.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11961,8 +11441,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cuda_runtime-13.2.86.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11978,8 +11458,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cudnn_cu13-9.26.0.51.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -11995,8 +11475,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cufft-12.2.0.57.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12012,8 +11492,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cufile-1.17.1.22.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12029,8 +11509,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cusolver-12.2.0.11.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12046,8 +11526,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cusparse-12.7.10.12.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12063,8 +11543,8 @@
             "NVIDIA Proprietary Software"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_cusparselt_cu13-0.8.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12080,8 +11560,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_nccl_cu13-2.30.7.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12097,8 +11577,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_nvjitlink-13.5.37.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12114,8 +11594,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_nvshmem_cu13-3.7.2.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12131,8 +11611,8 @@
             "LicenseRef-NVIDIA-Proprietary"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/nvidia_nvtx-13.2.86.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12148,8 +11628,8 @@
             "Apache-2.0 OR BSD-2-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/packaging-26.3.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12165,8 +11645,8 @@
             "Apache-2.0 OR BSD-2-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/packaging-26.4.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12182,8 +11662,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/pip-24.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12199,8 +11679,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12216,8 +11696,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/pydantic-2.14.4.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12233,8 +11713,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/pydantic_core-2.50.5.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12250,8 +11730,8 @@
             "Apache-2.0 AND CNRI-Python"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/regex-2026.11.30.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12267,8 +11747,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/rich-15.0.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12284,8 +11764,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/safetensors-0.8.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12301,8 +11781,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools-84.2.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12318,8 +11798,8 @@
             "ISC"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/shellingham-1.5.4.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12335,8 +11815,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/sympy-1.14.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12352,8 +11832,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/tokenizers-0.23.3.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12369,8 +11849,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12386,8 +11866,8 @@
             "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/torch-2.15.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12403,8 +11883,8 @@
             "MPL-2.0 AND MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/tqdm-4.70.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12420,8 +11900,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/transformers-5.24.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12437,8 +11917,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/triton-3.9.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12454,8 +11934,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/truststore-0.10.5.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12471,8 +11951,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/typer-0.29.3.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12488,8 +11968,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/typing_inspection-0.4.5.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12505,8 +11985,8 @@
             "PSF-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12522,8 +12002,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -12539,8 +12019,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:ec47b2293bcbe0f54965a7926f752a1e9e8d9e08fc71a2a7bd57aa1a4120eebc",
-            "DiffID": "sha256:156452dad66f583a2b492fa2492ca2fb1adfc56f24288597a9d6590ecc6dfd60"
+            "Digest": "sha256:fa2d5c19aafe960eea0b5a8d83071799ef6cc9441f17e36d70670606cb79eb39",
+            "DiffID": "sha256:c70049a9c2316718cd50e225c90e2f1eddd72b83c57432ceb749e8c5c11f1449"
           },
           "FilePath": "opt/venv/lib/python3.12/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"

@@ -1,43 +1,29 @@
-# CVE triage: tf-before vs tf-after
+# CVE triage: round-3 scans for tf-before vs tf-after
 
-Scanner: Trivy `0.69.3` | Scan date: 2026-12-07 | Vulnerability DB updated: 2026-12-07
-Command: `trivy image --image-src remote --insecure --platform linux/amd64 --severity HIGH,CRITICAL --scanners vuln localhost:5000/tf-<kind>:review` (raw output in `tf-before-trivy.txt`, `tf-after-trivy.txt`, plus `.json` copies)
-Ubuntu archive snapshot used for both builds: `20261201T000000Z`
+Scanner: Trivy `0.69.3` | Scan date: 2026-12-08 | Vulnerability DB updated: 2026-12-07 13:03 UTC; downloaded: 2026-12-08 12:45 UTC
+Ubuntu archive snapshot used for both builds: `20261208T000000Z`
+Scan scope: HIGH/CRITICAL vulnerabilities from the OS and language package scanners. Raw text and JSON reports are in this directory.
 
 ## Summary
 
-| Image | HIGH/CRITICAL | Ubuntu OS layer | Python packages | Go binaries |
+| Image | HIGH/CRITICAL | Ubuntu OS findings | Python package findings | Go binary findings |
 | --- | ---: | ---: | ---: | ---: |
-| `tf-before` | 2,008 (1,888 HIGH, 120 CRITICAL) | 1,982 | 0 | 26 |
-| `tf-after` | 6 (6 HIGH, 0 CRITICAL) | 6 | 0 | 0 |
+| `tf-before` | 2,002 (1,882 HIGH, 120 CRITICAL) | 1,976 | 0 | 26 |
+| `tf-after` | 0 | 0 | 0 | 0 |
 
-No Python package (torch, transformers, tokenizers, httpx2, numpy, the `nvidia-*` CUDA wheels, etc.) has a reported finding in either image. Nothing on the application's execution path is flagged.
+The optimized image has no HIGH/CRITICAL package findings in this scan. Compared with the round-2 reports preserved in [`round2/`](round2/), its six APT and OpenSSL findings no longer appear. The rebuilt optimized image reports `apt` and `libapt-pkg6.0t64` at `2.8.4ubuntu0.1`, and `libssl3t64` and `openssl` at `3.0.13-0ubuntu3.18`.
 
-The Dec 7 scan reports 55 more findings in the baseline than the Dec 3 report, all in `linux-libc-dev`; the optimized image remains at 6. The installed package records are identical between the two scans, so the additional baseline rows come from the refreshed vulnerability database rather than an image package change.
+The round-3 baseline still has 2,002 findings because it intentionally uses the CUDA `devel` image. It has 1,976 `linux-libc-dev` findings and 26 findings in the Go standard library bundled with Nsight Compute. These findings are absent from `tf-after`, which uses the CUDA runtime image. The disposition is based on image composition and app-code review, not runtime tracing; reassess if the optimized image or application starts using those components.
 
-## Where the `tf-before` findings come from
+## Finding sources in `tf-before`
 
 | Package | Findings | Disposition | Rationale |
 | --- | ---: | --- | --- |
-| `linux-libc-dev` | 1,976 | Removed by multi-stage build | Kernel headers pulled in by the CUDA `devel` toolchain. They are headers only: no kernel code runs in the container, and the kernel CVEs they are tagged with are fixed or not by the host kernel. Not present in `tf-after`. |
-| `stdlib` (Go) | 26 | Removed by multi-stage build | Go standard library compiled into a binary under `opt/nvidia/nsight-compute/2026.1.0/.../efa_metrics`. Nsight Compute is a profiler shipped in the `devel` image and is never invoked by `app.py`. Not present in `tf-after`. |
-| `apt`, `libapt-pkg6.0t64`, `libssl3t64`, `openssl` | 6 | Base surface (see below) | Same 6 findings as `tf-after`; the build does not remove them because they are part of the Ubuntu base. |
+| `linux-libc-dev` | 1,976 | Removed by the multi-stage build | Kernel development headers are pulled into the CUDA `devel` image and are not used by the inference application. The associated kernel vulnerabilities depend on the host kernel; this container does not run its own kernel. |
+| `stdlib` (Go) | 26 | Removed by the multi-stage build | The Go standard library is embedded in an Nsight Compute `efa_metrics` binary shipped with the development image. The application does not invoke that profiler binary. |
 
-Reduction: 2,008 → 6 HIGH/CRITICAL findings (99.7%).
+## Round-2 comparison
 
-## Remaining findings in `tf-after` (3 CVEs across 4 packages)
+The archived round-2 reports were generated against snapshot `20261201T000000Z` and recorded 2,008 findings in `tf-before` and six in `tf-after`. Those six rows covered three CVEs across `apt`, `libapt-pkg6.0t64`, `libssl3t64`, and `openssl`: `CVE-2026-109518`, `CVE-2026-45447`, and `CVE-2026-84782`. The updated snapshot fixed the affected packages in both images; the current Trivy reports no longer flag them. The full round-2 report and reachability notes remain in [`round2/TRIAGE.md`](round2/TRIAGE.md).
 
-| CVE | Package | Installed | Severity | Fixed in | Disposition | Rationale |
-| --- | --- | --- | --- | --- | --- | --- |
-| CVE-2026-109518 | apt | 2.8.3 | HIGH | 2.8.4ubuntu0.1 | Base surface | Remote code execution via hard-link reuse while `apt` downloads packages. Triggers only when `apt` fetches from a malicious source. `apt` is not run at runtime, the container runs as uid 1001, and the app does no package installs. |
-| CVE-2026-109518 | libapt-pkg6.0t64 | 2.8.3 | HIGH | 2.8.4ubuntu0.1 | Base surface | Library for the same `apt` issue; same reasoning. |
-| CVE-2026-45447 | libssl3t64 | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.11 | Base surface (not reachable from app code) | Heap use-after-free in `PKCS7_verify()`. `app.py` never calls PKCS7 verification, and `HF_HUB_OFFLINE=1` means no network TLS at runtime. |
-| CVE-2026-45447 | openssl | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.11 | Base surface | OpenSSL CLI package, same issue; the CLI is not invoked. |
-| CVE-2026-84782 | libssl3t64 | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.16 | Base surface (not reachable from app code) | Information disclosure in DTLS handling. DTLS is not used. |
-| CVE-2026-84782 | openssl | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.16 | Base surface | OpenSSL CLI package, same issue. |
-
-All three CVEs have a fixed version in Ubuntu. The "not reachable" calls come from reading the app code and the offline configuration, not from runtime tracing; if the app later makes outbound TLS calls (for example, removing `HF_HUB_OFFLINE`), re-assess the OpenSSL rows.
-
-## Recommended action
-
-Bump `UBUNTU_SNAPSHOT` to a date after the fixed packages were published (3.0.13-0ubuntu3.16 and apt 2.8.4ubuntu0.1), pass it to both builds, then rebuild and rescan. Update this table with the new count.
+Trivy results are time-sensitive and can change when the vulnerability database changes. Preserve the scan date, Trivy version, database metadata, and Ubuntu snapshot whenever refreshing these reports.
