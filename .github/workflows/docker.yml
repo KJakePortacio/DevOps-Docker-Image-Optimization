@@ -54,13 +54,14 @@ jobs:
           version: v0.69.3
           image-ref: tf-before
           format: json
-          output: scans/tf-before-ci.json
+          output: ${{ runner.temp }}/trivy/tf-before-trivy.json
           scanners: vuln
           severity: HIGH,CRITICAL
           exit-code: "0"
 
       - name: Free baseline image build storage
         run: |
+          mkdir -p "$RUNNER_TEMP/trivy"
           docker image rm tf-before
           docker buildx prune --all --force
 
@@ -75,19 +76,23 @@ jobs:
           version: v0.69.3
           image-ref: tf-after
           format: json
-          output: scans/tf-after-ci.json
+          output: ${{ runner.temp }}/trivy/tf-after-trivy.json
           scanners: vuln
           severity: HIGH,CRITICAL
           exit-code: "0"
 
       - name: Enforce optimized-image finding budget
-        run: python3 scripts/check-cve-budget.py scans/tf-before-ci.json scans/tf-after-ci.json --max-after 6
+        run: |
+          python3 scripts/check-cve-budget.py \
+            "$RUNNER_TEMP/trivy/tf-before-trivy.json" \
+            "$RUNNER_TEMP/trivy/tf-after-trivy.json" \
+            --max-after 6
 
       - name: Upload Trivy reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: trivy-reports-${{ github.run_id }}
-          path: scans/*-ci.json
+          path: ${{ runner.temp }}/trivy/*-trivy.json
           if-no-files-found: ignore
           retention-days: 30

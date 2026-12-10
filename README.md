@@ -60,6 +60,8 @@ The multi-stage build removes the `linux-libc-dev` findings and the Nsight Compu
 
 The current snapshot retains packages with published fixes. See the recommended snapshot update in [`scans/TRIAGE.md`](scans/TRIAGE.md), then rebuild and rescan if you want the final image to pick those fixes up. Scanner findings can change as the Trivy vulnerability database is updated, so record the scan date and tool version with each refresh.
 
+The committed reports in `scans/` come from local runs of `scripts/scan.sh` and are not replaced by CI. CI writes reports with the same filenames (`tf-before-trivy.json`, `tf-after-trivy.json`) to a temporary directory and uploads them as a run-specific artifact retained for 30 days. Both are kept: committed scans are the reviewed baseline, and CI artifacts show each run's results.
+
 ## Continuous integration
 
 `.github/workflows/docker.yml` runs Hadolint on both Dockerfiles, resolves every pin in `requirements.lock`, builds both images, and scans them with Trivy `0.69.3`. The workflow fails if `tf-after` exceeds six HIGH/CRITICAL package findings, matching the checked-in 2,008-to-6 comparison. The gate counts package-vulnerability rows, so the six rows in `tf-after` represent three unique CVEs appearing in two packages each.
