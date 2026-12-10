@@ -43,6 +43,9 @@ jobs:
 
       - uses: docker/setup-buildx-action@v3
 
+      - name: Create Trivy output directory
+        run: mkdir -p "$RUNNER_TEMP/trivy"
+
       - name: Build baseline image
         uses: docker/build-push-action@v6
         with:
@@ -68,7 +71,6 @@ jobs:
 
       - name: Free baseline image build storage
         run: |
-          mkdir -p "$RUNNER_TEMP/trivy"
           docker image rm tf-before
           docker buildx prune --all --force
 
