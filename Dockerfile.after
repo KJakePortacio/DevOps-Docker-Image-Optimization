@@ -31,7 +31,7 @@ RUN sed -i \
       /etc/apt/sources.list.d/ubuntu.sources \
     && apt-get -o Acquire::Retries=5 update \
     && apt-get -o Acquire::Retries=5 install -y --no-install-recommends python3 libgomp1 \
-    && apt-get -o Acquire::Retries=5 install -y --no-install-recommends --only-upgrade libc6 libc-bin \
+    && apt-get -o Acquire::Retries=5 install -y --no-install-recommends --only-upgrade apt libapt-pkg6.0t64 libc6 libc-bin libssl3t64 openssl \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /opt/venv /opt/venv
