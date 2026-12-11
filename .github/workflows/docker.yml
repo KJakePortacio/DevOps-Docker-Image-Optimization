@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      skip_build:
+        description: "Skip image builds; check the committed scans only"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -47,6 +52,7 @@ jobs:
         run: mkdir -p "$RUNNER_TEMP/trivy"
 
       - name: Build baseline image
+        if: ${{ !inputs.skip_build }}
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -57,6 +63,7 @@ jobs:
           cache-to: type=gha,scope=tf-before,mode=max,ignore-error=true
 
       - name: Scan baseline image
+        if: ${{ !inputs.skip_build }}
         uses: aquasecurity/trivy-action@v0.36.0
         env:
           TMPDIR: ${{ runner.temp }}
@@ -70,11 +77,13 @@ jobs:
           exit-code: "0"
 
       - name: Free baseline image build storage
+        if: ${{ !inputs.skip_build }}
         run: |
           docker image rm tf-before
           docker buildx prune --all --force
 
       - name: Build optimized image
+        if: ${{ !inputs.skip_build }}
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -85,6 +94,7 @@ jobs:
           cache-to: type=gha,scope=tf-after,mode=max,ignore-error=true
 
       - name: Scan optimized image
+        if: ${{ !inputs.skip_build }}
         uses: aquasecurity/trivy-action@v0.36.0
         env:
           TMPDIR: ${{ runner.temp }}
@@ -98,10 +108,19 @@ jobs:
           exit-code: "0"
 
       - name: Enforce optimized-image finding budget
+        if: ${{ !inputs.skip_build }}
         run: |
           python3 scripts/check-cve-budget.py \
             "$RUNNER_TEMP/trivy/tf-before-trivy.json" \
             "$RUNNER_TEMP/trivy/tf-after-trivy.json" \
+            --max-after 6
+
+      - name: Check CVE budget against committed scans (skip_build only)
+        if: ${{ inputs.skip_build }}
+        run: |
+          python3 scripts/check-cve-budget.py \
+            scans/tf-before-trivy.json \
+            scans/tf-after-trivy.json \
             --max-after 6
 
       - name: Upload Trivy reports
