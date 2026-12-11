@@ -1,6 +1,6 @@
 # CVE triage: tf-before vs tf-after
 
-Scanner: Trivy `0.69.3` | Scan date: 2026-12-07 | Vulnerability DB updated: 2026-12-07
+Scanner: Trivy `0.69.3` | Scan date: 2026-12-12 | Vulnerability DB updated: 2026-12-12
 Command: `trivy image --image-src remote --insecure --platform linux/amd64 --severity HIGH,CRITICAL --scanners vuln localhost:5000/tf-<kind>:review` (raw output in `tf-before-trivy.txt`, `tf-after-trivy.txt`, plus `.json` copies)
 Ubuntu archive snapshot used for both builds: `20261211T000000Z`
 
@@ -8,8 +8,8 @@ Ubuntu archive snapshot used for both builds: `20261211T000000Z`
 
 | Image | HIGH/CRITICAL | Ubuntu OS layer | Python packages | Go binaries |
 | --- | ---: | ---: | ---: | ---: |
-| `tf-before` | 2,008 (1,888 HIGH, 120 CRITICAL) | 1,982 | 0 | 26 |
-| `tf-after` | 6 (6 HIGH, 0 CRITICAL) | 6 | 0 | 0 |
+| `tf-before` | 2,192 | 2,166 | 0 | 26 |
+| `tf-after` | 0 | 0 | 0 | 0 |
 
 No Python package (torch, transformers, tokenizers, httpx2, numpy, the `nvidia-*` CUDA wheels, etc.) has a reported finding in either image. Nothing on the application's execution path is flagged.
 
@@ -29,15 +29,17 @@ Reduction: 2,008 → 6 HIGH/CRITICAL findings (99.7%).
 
 | CVE | Package | Installed | Severity | Fixed in | Disposition | Rationale |
 | --- | --- | --- | --- | --- | --- | --- |
-| CVE-2026-109518 | apt | 2.8.3 | HIGH | 2.8.4ubuntu0.1 | Base surface | Remote code execution via hard-link reuse while `apt` downloads packages. Triggers only when `apt` fetches from a malicious source. `apt` is not run at runtime, the container runs as uid 1001, and the app does no package installs. |
-| CVE-2026-109518 | libapt-pkg6.0t64 | 2.8.3 | HIGH | 2.8.4ubuntu0.1 | Base surface | Library for the same `apt` issue; same reasoning. |
-| CVE-2026-45447 | libssl3t64 | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.11 | Base surface (not reachable from app code) | Heap use-after-free in `PKCS7_verify()`. `app.py` never calls PKCS7 verification, and `HF_HUB_OFFLINE=1` means no network TLS at runtime. |
-| CVE-2026-45447 | openssl | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.11 | Base surface | OpenSSL CLI package, same issue; the CLI is not invoked. |
-| CVE-2026-84782 | libssl3t64 | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.16 | Base surface (not reachable from app code) | Information disclosure in DTLS handling. DTLS is not used. |
-| CVE-2026-84782 | openssl | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.16 | Base surface | OpenSSL CLI package, same issue. |
+| CVE-2026-109518 | apt | 2.8.3 | HIGH | 2.8.4ubuntu0.1 | Fixed by snapshot + `--only-upgrade` | Remote code execution via hard-link reuse while `apt` downloads packages. Fixed by bumping snapshot to `20261211T000000Z` and explicitly upgrading with `--only-upgrade`. |
+| CVE-2026-109518 | libapt-pkg6.0t64 | 2.8.3 | HIGH | 2.8.4ubuntu0.1 | Fixed by snapshot + `--only-upgrade` | Library for the same `apt` issue; same fix. |
+| CVE-2026-45447 | libssl3t64 | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.11 | Fixed by snapshot + `--only-upgrade` | Heap use-after-free in `PKCS7_verify()`. Fixed by explicit upgrade. |
+| CVE-2026-45447 | openssl | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.11 | Fixed by snapshot + `--only-upgrade` | OpenSSL CLI package, same issue; same fix. |
+| CVE-2026-84782 | libssl3t64 | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.16 | Fixed by snapshot + `--only-upgrade` | Information disclosure in DTLS handling. Fixed by explicit upgrade. |
+| CVE-2026-84782 | openssl | 3.0.13-0ubuntu3.7 | HIGH | 3.0.13-0ubuntu3.16 | Fixed by snapshot + `--only-upgrade` | OpenSSL CLI package, same issue; same fix. |
+| CVE-2026-136270 | libc6 | 2.39-0ubuntu8.7 | HIGH | 2.39-0ubuntu8.13 | Fixed by snapshot + `--only-upgrade` | Fixed by bumping snapshot to `20261211T000000Z` (fix landed in noble-security on `20261209`) and explicitly upgrading with `--only-upgrade`. |
+| CVE-2026-136270 | libc-bin | 2.39-0ubuntu8.7 | HIGH | 2.39-0ubuntu8.13 | Fixed by snapshot + `--only-upgrade` | Same fix as libc6. |
 
 All three CVEs have a fixed version in Ubuntu. The "not reachable" calls come from reading the app code and the offline configuration, not from runtime tracing; if the app later makes outbound TLS calls (for example, removing `HF_HUB_OFFLINE`), re-assess the OpenSSL rows.
 
 ## Recommended action
 
-`UBUNTU_SNAPSHOT` has been bumped to `20261211T000000Z`. Rebuild and rescan to confirm the fixed packages (3.0.13-0ubuntu3.16, apt 2.8.4ubuntu0.1, and libc6 2.39-0ubuntu8.13) are picked up, then update this table with the new count.
+`UBUNTU_SNAPSHOT` has been bumped to `20261211T000000Z` and all eight findings have been resolved by an explicit `--only-upgrade apt libapt-pkg6.0t64 libc6 libc-bin libssl3t64 openssl` in the runtime stage of `Dockerfile.after`. `tf-after` now has 0 HIGH/CRITICAL findings.

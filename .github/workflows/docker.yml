@@ -82,7 +82,7 @@ jobs:
           python3 scripts/check-cve-budget.py \
             scans/tf-before-trivy.json \
             "$RUNNER_TEMP/trivy/tf-after-trivy.json" \
-            --max-after 6
+            --max-after 0
 
       - name: Check CVE budget against committed scans (skip_build only)
         if: ${{ inputs.skip_build }}
@@ -90,7 +90,7 @@ jobs:
           python3 scripts/check-cve-budget.py \
             scans/tf-before-trivy.json \
             scans/tf-after-trivy.json \
-            --max-after 6
+            --max-after 0
 
       - name: Upload Trivy reports
         if: always()

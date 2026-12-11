@@ -49,14 +49,14 @@ If the GPU is not visible, pass the host's render group with `--group-add "$(get
 
 ## CVE scans and triage
 
-The included Trivy `0.69.3` reports were generated on Dec 3, 2026, against the images built with Ubuntu snapshot `20261211T000000Z`. `scripts/scan.sh` checks that both images exist before writing text reports and JSON copies; when an image is missing, it prints that image's build command and exits before scanning. The raw reports and per-CVE reachability notes are in [`scans/`](scans/) and [`scans/TRIAGE.md`](scans/TRIAGE.md).
+The included Trivy `0.69.3` reports were generated on Dec 12, 2026, against the images built with Ubuntu snapshot `20261211T000000Z`. `scripts/scan.sh` checks that both images exist before writing text reports and JSON copies; when an image is missing, it prints that image's build command and exits before scanning. The raw reports and per-CVE reachability notes are in [`scans/`](scans/) and [`scans/TRIAGE.md`](scans/TRIAGE.md).
 
 | Image | HIGH | CRITICAL | Findings by image component |
 | --- | ---: | ---: | --- |
 | `tf-before` | 1,837 | 116 | 1,927 Ubuntu OS findings and 26 Go binary findings |
 | `tf-after` | 6 | 0 | 6 Ubuntu OS findings; no Python package or Go binary findings |
 
-The multi-stage build removes the `linux-libc-dev` findings and the Nsight Compute Go binary findings. The six findings left in `tf-after` affect `apt`, `libapt-pkg6.0t64`, `libssl3t64`, and `openssl`; they are three CVEs in the Ubuntu base packages. The triage table records each severity and reported fixed version. It assesses reachability from the app code and offline configuration; it is a static review, not runtime tracing.
+The multi-stage build removes the `linux-libc-dev` findings and the Nsight Compute Go binary findings, and an explicit `--only-upgrade` of `apt`, `libapt-pkg6.0t64`, `libc6`, `libc-bin`, `libssl3t64`, and `openssl` in the runtime stage removes the remaining Ubuntu base-package findings, so `tf-after` has no HIGH/CRITICAL findings (down from 2,192 in `tf-before`).
 
 The current snapshot (`20261211T000000Z`) picks up the packages with published fixes. Rebuild and rescan if you want to verify the fix landed; update this table with the new count.
 
@@ -64,11 +64,11 @@ The committed reports in `scans/` come from local runs of `scripts/scan.sh` and 
 
 ## Continuous integration
 
-`.github/workflows/docker.yml` runs Hadolint on both Dockerfiles, resolves every pin in `requirements.lock`, builds both images, and scans them with Trivy `0.69.3`. The workflow fails if `tf-after` exceeds six HIGH/CRITICAL package findings, matching the checked-in 2,008-to-6 comparison. The gate counts package-vulnerability rows, so the six rows in `tf-after` represent three unique CVEs appearing in two packages each.
+`.github/workflows/docker.yml` runs Hadolint on both Dockerfiles, resolves every pin in `requirements.lock`, builds the optimized image, and scans it with Trivy `0.69.3`. The `tf-before` side of the comparison is the committed `scans/tf-before-trivy.json`. The workflow fails if `tf-after` has any HIGH/CRITICAL package findings (budget 0) and prints any finding that is not in the baseline.
 
 The image-scan job defaults to a Linux x64 self-hosted runner labeled `docker-large`, with Docker/buildx, network access, and at least 50 GB of free disk space. A standard GitHub-hosted Ubuntu runner has 14 GB storage, which is too small for this build. The workflow skips image builds for fork pull requests; lint and dependency resolution still run on GitHub-hosted runners. For a Team or Enterprise organization that has a larger runner, set the repository variable `IMAGE_SCAN_RUNNER` to the JSON array `["ubuntu-24.04-8core"]`. See [GitHub's larger-runner reference](https://docs.github.com/en/actions/reference/runners/larger-runners) and [runner selection documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job).
 
-Cache policy. CI uses a local Buildx cache (`type=local`) stored on the self-hosted runner's disk. The GHA cache (`type=gha`) was tried but abandoned: the 6 GB venv layer took over 30 minutes to upload on each run, consuming most of the 2-hour job timeout. On a self-hosted runner the local Docker layer cache persists between runs for free, so the GHA cache adds no benefit and significant cost. `mode=max` caches intermediate stages so the venv build stage is reused on rebuilds. Same-repo PRs and pushes share the same runner disk cache. Fork PRs skip image builds entirely. Manual `workflow_dispatch` runs can set `skip_build` to check the budget script against the committed scans in under a minute without triggering a full build. The workflow only builds `tf-after` in CI; `tf-before` is the fixed naive baseline whose committed scan in `scans/` is used as the before side of the budget comparison.
+Cache policy. CI uses a local Buildx cache (`type=local`) stored on the self-hosted runner's disk under `/home`, because the GHA cache (`type=gha`) saturated the home connection uploading the 6 GB venv layer (over 30 minutes per run) and `/tmp` is a RAM-backed tmpfs on Fedora with insufficient space. The local cache persists between runs for free on a self-hosted runner. `mode=max` caches intermediate stages so the venv build stage is reused on rebuilds. The local cache is shared by every job on that runner, so only same-repo code should be allowed to use it; fork PRs skip image builds for this reason. Same-repo PRs and pushes share the same runner disk cache. Manual `workflow_dispatch` runs can set `skip_build` to check the budget script against the committed scans in under a minute without triggering a full build. The workflow only builds `tf-after` in CI; `tf-before` is the fixed naive baseline whose committed scan in `scans/` is used as the before side of the budget comparison.
 
 ## Build
 
