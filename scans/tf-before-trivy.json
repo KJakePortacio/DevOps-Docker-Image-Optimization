@@ -3,8 +3,8 @@
   "Trivy": {
     "Version": "0.69.3"
   },
-  "ReportID": "01a26727-a04a-7008-b843-8bf6441ff690",
-  "CreatedAt": "2026-12-12T06:09:39.914004817+08:00",
+  "ReportID": "01a26772-1b59-7e69-b115-0413b6d26c80",
+  "CreatedAt": "2026-12-12T07:31:01.081947092+08:00",
   "ArtifactID": "sha256:0254d712155b9f09cf92270748c8bc7279e576006e8ddf180261e31f0449ab5a",
   "ArtifactName": "tf-before",
   "ArtifactType": "container_image",
