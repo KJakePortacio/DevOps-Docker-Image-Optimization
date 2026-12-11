@@ -49,26 +49,26 @@ If the GPU is not visible, pass the host's render group with `--group-add "$(get
 
 ## CVE scans and triage
 
-The included Trivy `0.69.3` reports were generated on Dec 12, 2026, against the images built with Ubuntu snapshot `20261211T000000Z`. `scripts/scan.sh` checks that both images exist before writing text reports and JSON copies; when an image is missing, it prints that image's build command and exits before scanning. The raw reports and per-CVE reachability notes are in [`scans/`](scans/) and [`scans/TRIAGE.md`](scans/TRIAGE.md).
+The included Trivy `0.69.3` reports were generated on Dec 12, 2026, against the images built with Ubuntu snapshot `20261211T000000Z`. `scripts/scan.sh` checks for the before and optimized images before writing text reports and JSON copies; when an image is missing, it prints that image's build command and exits before scanning. The raw reports and per-CVE reachability notes are in [`scans/`](scans/) and [`scans/TRIAGE.md`](scans/TRIAGE.md).
 
-| Image | HIGH | CRITICAL | Findings by image component |
-| --- | ---: | ---: | --- |
-| `tf-before` | 1,837 | 116 | 1,927 Ubuntu OS findings and 26 Go binary findings |
-| `tf-after` | 6 | 0 | 6 Ubuntu OS findings; no Python package or Go binary findings |
+| Image | HIGH/CRITICAL package findings |
+| --- | ---: |
+| `tf-before` | 2,192 |
+| `tf-after` | 0 |
 
 The multi-stage build removes the `linux-libc-dev` findings and the Nsight Compute Go binary findings, and an explicit `--only-upgrade` of `apt`, `libapt-pkg6.0t64`, `libc6`, `libc-bin`, `libssl3t64`, and `openssl` in the runtime stage removes the remaining Ubuntu base-package findings, so `tf-after` has no HIGH/CRITICAL findings (down from 2,192 in `tf-before`).
 
-The current snapshot (`20261211T000000Z`) picks up the packages with published fixes. Rebuild and rescan if you want to verify the fix landed; update this table with the new count.
+The snapshot (`20261211T000000Z`) and explicit runtime-stage package upgrades include the published fixes reflected in these refreshed reports.
 
-The committed reports in `scans/` come from local runs of `scripts/scan.sh` and are not replaced by CI. CI writes reports with the same filenames (`tf-before-trivy.json`, `tf-after-trivy.json`) to a temporary directory and uploads them as a run-specific artifact retained for 30 days. Both are kept: committed scans are the reviewed baseline, and CI artifacts show each run's results.
+The committed reports in `scans/` come from local runs of `scripts/scan.sh` and are never replaced by CI. CI uploads `tf-after-trivy.json` as a run-specific artifact retained for 30 days. The committed `scans/tf-before-trivy.json` is the fixed comparison baseline, refreshed locally when `Dockerfile.before` changes or the vulnerability database moves substantially.
 
 ## Continuous integration
 
-`.github/workflows/docker.yml` runs Hadolint on both Dockerfiles, resolves every pin in `requirements.lock`, builds the optimized image, and scans it with Trivy `0.69.3`. The `tf-before` side of the comparison is the committed `scans/tf-before-trivy.json`. The workflow fails if `tf-after` has any HIGH/CRITICAL package findings (budget 0) and prints any finding that is not in the baseline.
+`.github/workflows/docker.yml` runs Hadolint, resolves `requirements.lock`, builds only the optimized image, scans it with Trivy `0.69.3`, and compares the result against the committed `scans/tf-before-trivy.json` baseline. It fails if `tf-after` has any HIGH/CRITICAL package findings (budget 0) and prints any finding not in the baseline.
 
 The image-scan job defaults to a Linux x64 self-hosted runner labeled `docker-large`, with Docker/buildx, network access, and at least 50 GB of free disk space. A standard GitHub-hosted Ubuntu runner has 14 GB storage, which is too small for this build. The workflow skips image builds for fork pull requests; lint and dependency resolution still run on GitHub-hosted runners. For a Team or Enterprise organization that has a larger runner, set the repository variable `IMAGE_SCAN_RUNNER` to the JSON array `["ubuntu-24.04-8core"]`. See [GitHub's larger-runner reference](https://docs.github.com/en/actions/reference/runners/larger-runners) and [runner selection documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job).
 
-Cache policy. CI uses a local Buildx cache (`type=local`) stored on the self-hosted runner's disk under `/home`, because the GHA cache (`type=gha`) saturated the home connection uploading the 6 GB venv layer (over 30 minutes per run) and `/tmp` is a RAM-backed tmpfs on Fedora with insufficient space. The local cache persists between runs for free on a self-hosted runner. `mode=max` caches intermediate stages so the venv build stage is reused on rebuilds. The local cache is shared by every job on that runner, so only same-repo code should be allowed to use it; fork PRs skip image builds for this reason. Same-repo PRs and pushes share the same runner disk cache. Manual `workflow_dispatch` runs can set `skip_build` to check the budget script against the committed scans in under a minute without triggering a full build. The workflow only builds `tf-after` in CI; `tf-before` is the fixed naive baseline whose committed scan in `scans/` is used as the before side of the budget comparison.
+Cache policy. CI uses a local Buildx cache on the self-hosted runner's disk under `/home`; `/tmp` is a RAM-backed tmpfs on the Fedora runner. This avoids uploading the cache to GitHub Actions, which saturated the home internet connection. The cache is shared by all jobs on that runner, so fork pull requests skip image builds and untrusted code cannot use it. A cached layer can hide a changed upstream package, so a periodic no-cache build is a sensible follow-up. Image export, not the build steps, dominates build time. Manual `workflow_dispatch` runs can set `skip_build` to check the budget against the committed scans without building images.
 
 ## Build
 
@@ -116,7 +116,7 @@ Repeat each measurement at least three times and record the median. `tf-before` 
 
 For a cold-client **image pull** comparison, use separate empty image stores for each pull. Removing a tag with `docker image rm` does not guarantee that shared layers were removed, so a same-engine pull can be warm. Keep image-pull time separate from container-to-model-ready time.
 
-With a local registry running on `localhost:5000` and both current images pushed there, this loop measures three pulls into independent temporary Podman stores. It uses the same host and registry for both images; the registry and host file cache may be warm. The elapsed time includes transfer and local image storage/unpacking. Each pull gets a new directory under `$HOME`; `podman unshare` removes the rootless Podman files after timing, since ordinary `rm` may not have permission to remove them.
+With a local registry running on `localhost:5000` and the current before and optimized images pushed there, this loop measures three pulls into independent temporary Podman stores. It uses the same host and registry for the images; the registry and host file cache may be warm. The elapsed time includes transfer and local image storage/unpacking. Each pull gets a new directory under `$HOME`; `podman unshare` removes the rootless Podman files after timing, since ordinary `rm` may not have permission to remove them.
 
 ```sh
 for run in 1 2 3; do
@@ -212,7 +212,7 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 
 ## Current status
 
-After pinning the Ubuntu APT snapshot, both images were rebuilt and run successfully on the Fedora host with GPU access. They selected CUDA and returned the expected sentiment predictions. Three fresh-container runs were used for the updated model-ready and total-container medians, and three pulls into separate fresh Podman stores were used for the updated cold-client pull medians below. Docker's local image size is distinct from the compressed layer payload measured from the published manifests above.
+After pinning the Ubuntu APT snapshot, the before and optimized images were rebuilt and run successfully on the Fedora host with GPU access. They selected CUDA and returned the expected sentiment predictions. Three fresh-container runs were used for the updated model-ready and total-container medians, and three pulls into separate fresh Podman stores were used for the updated cold-client pull medians below. Docker's local image size is distinct from the compressed layer payload measured from the published manifests above.
 
 | Image | Local image size | Median app startup (`MODEL_READY`) | Median total container time (`/usr/bin/time`) | Median cold-client pull from local registry |
 | --- | ---: | ---: | ---: | ---: |

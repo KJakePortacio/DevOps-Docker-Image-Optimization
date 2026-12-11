@@ -13,7 +13,7 @@ Ubuntu archive snapshot used for both builds: `20261211T000000Z`
 
 No Python package (torch, transformers, tokenizers, httpx2, numpy, the `nvidia-*` CUDA wheels, etc.) has a reported finding in either image. Nothing on the application's execution path is flagged.
 
-The Dec 7 scan reports 55 more findings in the baseline than the Dec 3 report, all in `linux-libc-dev`; the optimized image remains at 6. The installed package records are identical between the two scans, so the additional baseline rows come from the refreshed vulnerability database rather than an image package change.
+The Dec 7 scan reports 55 more findings in the baseline than the Dec 3 report, all in `linux-libc-dev`; the optimized image remained at 6 in that historical scan. The installed package records are identical between the two scans, so the additional baseline rows come from the refreshed vulnerability database rather than an image package change.
 
 ## Where the `tf-before` findings come from
 
@@ -23,9 +23,9 @@ The Dec 7 scan reports 55 more findings in the baseline than the Dec 3 report, a
 | `stdlib` (Go) | 26 | Removed by multi-stage build | Go standard library compiled into a binary under `opt/nvidia/nsight-compute/2026.1.0/.../efa_metrics`. Nsight Compute is a profiler shipped in the `devel` image and is never invoked by `app.py`. Not present in `tf-after`. |
 | `apt`, `libapt-pkg6.0t64`, `libssl3t64`, `openssl` | 6 | Base surface (see below) | Same 6 findings as `tf-after`; the build does not remove them because they are part of the Ubuntu base. |
 
-Reduction: 2,008 → 6 HIGH/CRITICAL findings (99.7%).
+Reduction in the pre-fix scan: 2,008 → 6 HIGH/CRITICAL findings (99.7%).
 
-## Remaining findings in `tf-after` (3 CVEs across 4 packages)
+## Findings in the pre-fix `tf-after` scan (4 CVEs across 8 package entries)
 
 | CVE | Package | Installed | Severity | Fixed in | Disposition | Rationale |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,8 +38,8 @@ Reduction: 2,008 → 6 HIGH/CRITICAL findings (99.7%).
 | CVE-2026-136270 | libc6 | 2.39-0ubuntu8.7 | HIGH | 2.39-0ubuntu8.13 | Fixed by snapshot + `--only-upgrade` | Fixed by bumping snapshot to `20261211T000000Z` (fix landed in noble-security on `20261209`) and explicitly upgrading with `--only-upgrade`. |
 | CVE-2026-136270 | libc-bin | 2.39-0ubuntu8.7 | HIGH | 2.39-0ubuntu8.13 | Fixed by snapshot + `--only-upgrade` | Same fix as libc6. |
 
-All three CVEs have a fixed version in Ubuntu. The "not reachable" calls come from reading the app code and the offline configuration, not from runtime tracing; if the app later makes outbound TLS calls (for example, removing `HF_HUB_OFFLINE`), re-assess the OpenSSL rows.
+All four CVEs have a fixed version in Ubuntu. The "not reachable" calls come from reading the app code and the offline configuration, not from runtime tracing; if the app later makes outbound TLS calls (for example, removing `HF_HUB_OFFLINE`), re-assess the OpenSSL rows.
 
 ## Recommended action
 
-`UBUNTU_SNAPSHOT` has been bumped to `20261211T000000Z` and all eight findings have been resolved by an explicit `--only-upgrade apt libapt-pkg6.0t64 libc6 libc-bin libssl3t64 openssl` in the runtime stage of `Dockerfile.after`. `tf-after` now has 0 HIGH/CRITICAL findings.
+The four CVEs listed above were fixed by the snapshot bump to `20261211T000000Z` plus the explicit `--only-upgrade apt libapt-pkg6.0t64 libc6 libc-bin libssl3t64 openssl` step in the `Dockerfile.after` runtime stage. `tf-after` now has no HIGH/CRITICAL findings.
