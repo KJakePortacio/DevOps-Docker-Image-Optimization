@@ -2,7 +2,7 @@
 
 Scanner: Trivy `0.69.3` | Scan date: 2026-12-07 | Vulnerability DB updated: 2026-12-07
 Command: `trivy image --image-src remote --insecure --platform linux/amd64 --severity HIGH,CRITICAL --scanners vuln localhost:5000/tf-<kind>:review` (raw output in `tf-before-trivy.txt`, `tf-after-trivy.txt`, plus `.json` copies)
-Ubuntu archive snapshot used for both builds: `20261201T000000Z`
+Ubuntu archive snapshot used for both builds: `20261203T000000Z`
 
 ## Summary
 
@@ -40,4 +40,4 @@ All three CVEs have a fixed version in Ubuntu. The "not reachable" calls come fr
 
 ## Recommended action
 
-Bump `UBUNTU_SNAPSHOT` to a date after the fixed packages were published (3.0.13-0ubuntu3.16 and apt 2.8.4ubuntu0.1), pass it to both builds, then rebuild and rescan. Update this table with the new count.
+`UBUNTU_SNAPSHOT` has been bumped to `20261203T000000Z`. Rebuild and rescan to confirm the fixed packages (3.0.13-0ubuntu3.16 and apt 2.8.4ubuntu0.1) are picked up, then update this table with the new count.
