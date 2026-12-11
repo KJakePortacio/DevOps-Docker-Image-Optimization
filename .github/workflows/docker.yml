@@ -51,37 +51,6 @@ jobs:
       - name: Create Trivy output directory
         run: mkdir -p "$RUNNER_TEMP/trivy"
 
-      - name: Build baseline image
-        if: ${{ !inputs.skip_build }}
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: Dockerfile.before
-          tags: tf-before
-          load: true
-          cache-from: type=gha,scope=tf-before
-          cache-to: type=gha,scope=tf-before,mode=max,ignore-error=true
-
-      - name: Scan baseline image
-        if: ${{ !inputs.skip_build }}
-        uses: aquasecurity/trivy-action@v0.36.0
-        env:
-          TMPDIR: ${{ runner.temp }}
-        with:
-          version: v0.69.3
-          image-ref: tf-before
-          format: json
-          output: ${{ runner.temp }}/trivy/tf-before-trivy.json
-          scanners: vuln
-          severity: HIGH,CRITICAL
-          exit-code: "0"
-
-      - name: Free baseline image build storage
-        if: ${{ !inputs.skip_build }}
-        run: |
-          docker image rm tf-before
-          docker buildx prune --all --force
-
       - name: Build optimized image
         if: ${{ !inputs.skip_build }}
         uses: docker/build-push-action@v6
@@ -111,7 +80,7 @@ jobs:
         if: ${{ !inputs.skip_build }}
         run: |
           python3 scripts/check-cve-budget.py \
-            "$RUNNER_TEMP/trivy/tf-before-trivy.json" \
+            scans/tf-before-trivy.json \
             "$RUNNER_TEMP/trivy/tf-after-trivy.json" \
             --max-after 6
 
