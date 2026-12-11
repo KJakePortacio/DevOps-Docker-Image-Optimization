@@ -59,8 +59,8 @@ jobs:
           file: Dockerfile.after
           tags: tf-after
           load: true
-          cache-from: type=gha,scope=tf-after
-          cache-to: type=gha,scope=tf-after,mode=max,ignore-error=true
+          cache-from: type=local,src=/tmp/buildx-cache
+          cache-to: type=local,dest=/tmp/buildx-cache,mode=max
 
       - name: Scan optimized image
         if: ${{ !inputs.skip_build }}
