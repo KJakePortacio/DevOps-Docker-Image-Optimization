@@ -49,7 +49,7 @@ If the GPU is not visible, pass the host's render group with `--group-add "$(get
 
 ## CVE scans and triage
 
-The included Trivy `0.69.3` reports were generated on Dec 3, 2026, against the images built with Ubuntu snapshot `20261203T000000Z`. `scripts/scan.sh` checks that both images exist before writing text reports and JSON copies; when an image is missing, it prints that image's build command and exits before scanning. The raw reports and per-CVE reachability notes are in [`scans/`](scans/) and [`scans/TRIAGE.md`](scans/TRIAGE.md).
+The included Trivy `0.69.3` reports were generated on Dec 3, 2026, against the images built with Ubuntu snapshot `20261211T000000Z`. `scripts/scan.sh` checks that both images exist before writing text reports and JSON copies; when an image is missing, it prints that image's build command and exits before scanning. The raw reports and per-CVE reachability notes are in [`scans/`](scans/) and [`scans/TRIAGE.md`](scans/TRIAGE.md).
 
 | Image | HIGH | CRITICAL | Findings by image component |
 | --- | ---: | ---: | --- |
@@ -58,7 +58,7 @@ The included Trivy `0.69.3` reports were generated on Dec 3, 2026, against the i
 
 The multi-stage build removes the `linux-libc-dev` findings and the Nsight Compute Go binary findings. The six findings left in `tf-after` affect `apt`, `libapt-pkg6.0t64`, `libssl3t64`, and `openssl`; they are three CVEs in the Ubuntu base packages. The triage table records each severity and reported fixed version. It assesses reachability from the app code and offline configuration; it is a static review, not runtime tracing.
 
-The current snapshot (`20261203T000000Z`) picks up the packages with published fixes. Rebuild and rescan if you want to verify the fix landed; update this table with the new count.
+The current snapshot (`20261211T000000Z`) picks up the packages with published fixes. Rebuild and rescan if you want to verify the fix landed; update this table with the new count.
 
 The committed reports in `scans/` come from local runs of `scripts/scan.sh` and are not replaced by CI. CI writes reports with the same filenames (`tf-before-trivy.json`, `tf-after-trivy.json`) to a temporary directory and uploads them as a run-specific artifact retained for 30 days. Both are kept: committed scans are the reviewed baseline, and CI artifacts show each run's results.
 
@@ -72,7 +72,7 @@ Cache policy. CI uses a local Buildx cache (`type=local`) stored on the self-hos
 
 ## Build
 
-Run these commands from this directory. The first build downloads Python packages and the model, so it needs internet access. Both Dockerfiles install the exact Python package versions listed in `requirements.lock`; `requirements.txt` remains the short list of direct project dependencies. Ubuntu APT installs use the pinned snapshot ID `20261203T000000Z` by default. To deliberately update the Ubuntu archive state, pass a newer `UBUNTU_SNAPSHOT` ID consistently to both builds.
+Run these commands from this directory. The first build downloads Python packages and the model, so it needs internet access. Both Dockerfiles install the exact Python package versions listed in `requirements.lock`; `requirements.txt` remains the short list of direct project dependencies. Ubuntu APT installs use the pinned snapshot ID `20261211T000000Z` by default. To deliberately update the Ubuntu archive state, pass a newer `UBUNTU_SNAPSHOT` ID consistently to both builds.
 
 ```sh
 docker build --pull -f Dockerfile.before -t tf-before .
@@ -206,7 +206,7 @@ An earlier CPU-only prototype pulled from a registry container running on the sa
 - CUDA base images are pinned to multi-platform manifest-index digests, direct and transitive Python package versions are recorded in `requirements.lock`, and the model is pinned to Hub revision `714eb0fa89d2f80546fda750413ed43d93601a13`. The readable CUDA tags remain in the `FROM` lines, followed by `@sha256:...` to select the immutable image index.
 - Docker's build cache reuses layers when their instructions and inputs have not changed; copying requirements before app code in the optimized Dockerfile allows app-only edits to reuse dependency installation. See [Docker build cache optimization](https://docs.docker.com/build/cache/optimize/).
 - The optimized Dockerfile uses a [multi-stage build](https://docs.docker.com/build/building/multi-stage/) so the final image uses the CUDA runtime base rather than the larger development base.
-- Ubuntu 24.04's APT snapshot support is enabled with `UBUNTU_SNAPSHOT=20261203T000000Z`, so package selection for the Ubuntu repositories is tied to a dated archive state. See [Ubuntu's snapshot service guide](https://ubuntu.com/server/docs/how-to/software/snapshot-service/). Update this snapshot deliberately to receive newer security fixes; an old snapshot can retain packages with known vulnerabilities.
+- Ubuntu 24.04's APT snapshot support is enabled with `UBUNTU_SNAPSHOT=20261211T000000Z`, so package selection for the Ubuntu repositories is tied to a dated archive state. See [Ubuntu's snapshot service guide](https://ubuntu.com/server/docs/how-to/software/snapshot-service/). Update this snapshot deliberately to receive newer security fixes; an old snapshot can retain packages with known vulnerabilities.
 - The build has pinned inputs for repeatable dependency selection: CUDA base image digests, Python package versions, model revision, and Ubuntu archive snapshot. `requirements.lock` does not verify Python package artifact hashes, so bit-for-bit identical rebuilds are not guaranteed. Keeping and verifying package hashes is optional additional hardening beyond this project's tested build workflow.
 - Run `git log --oneline --decorate --graph` to inspect the project's actual commit history.
 
