@@ -51,6 +51,17 @@ jobs:
       - name: Create Trivy output directory
         run: mkdir -p "$RUNNER_TEMP/trivy"
 
+      - name: Bound local build cache
+        if: ${{ !inputs.skip_build }}
+        run: |
+          d=/home/kjake/buildx-cache
+          mkdir -p "$d"
+          if [ "$(du -sm "$d" | cut -f1)" -gt 20000 ]; then
+            echo "Cache over 20 GB, resetting"
+            rm -rf "$d"
+            mkdir -p "$d"
+          fi
+
       - name: Build optimized image
         if: ${{ !inputs.skip_build }}
         uses: docker/build-push-action@v6
@@ -97,6 +108,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: trivy-reports-${{ github.run_id }}
-          path: ${{ runner.temp }}/trivy/*-trivy.json
+          path: ${{ runner.temp }}/trivy/tf-after-trivy.json
           if-no-files-found: ignore
           retention-days: 30
