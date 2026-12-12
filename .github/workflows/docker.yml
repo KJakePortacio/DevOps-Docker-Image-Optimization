@@ -14,6 +14,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: docker-checks-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint-and-resolve:
     name: Dockerfile lint and dependency resolution
@@ -86,6 +90,8 @@ jobs:
           scanners: vuln
           severity: HIGH,CRITICAL
           exit-code: "0"
+          timeout: 20m
+          cache: false
 
       - name: Enforce optimized-image finding budget
         if: ${{ !inputs.skip_build }}

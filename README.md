@@ -64,7 +64,7 @@ The committed reports in `scans/` come from local runs of `scripts/scan.sh` and 
 
 ## Continuous integration
 
-`.github/workflows/docker.yml` runs Hadolint, resolves `requirements.lock`, builds only the optimized image, scans it with Trivy `0.69.3`, and compares the result against the committed `scans/tf-before-trivy.json` baseline. It fails if `tf-after` has any HIGH/CRITICAL package findings (budget 0) and prints any finding not in the baseline.
+`.github/workflows/docker.yml` runs Hadolint, resolves `requirements.lock`, builds only the optimized image, scans it with Trivy `0.69.3`, and compares the result against the committed `scans/tf-before-trivy.json` baseline. It fails if `tf-after` has any HIGH/CRITICAL package findings (budget 0) and prints any finding not in the baseline. The scan uses a 20-minute timeout because the 14 GB image export can be slow on a shared self-hosted runner.
 
 The image-scan job defaults to a Linux x64 self-hosted runner labeled `docker-large`, with Docker/buildx, network access, and at least 50 GB of free disk space. A standard GitHub-hosted Ubuntu runner has 14 GB storage, which is too small for this build. The workflow skips image builds for fork pull requests; lint and dependency resolution still run on GitHub-hosted runners. For a Team or Enterprise organization that has a larger runner, set the repository variable `IMAGE_SCAN_RUNNER` to the JSON array `["ubuntu-24.04-8core"]`. See [GitHub's larger-runner reference](https://docs.github.com/en/actions/reference/runners/larger-runners) and [runner selection documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job).
 
